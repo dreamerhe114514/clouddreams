@@ -58,6 +58,14 @@ h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
 }
 
+h3 {
+  background: linear-gradient(220.55deg, #D7003A 0%, #19087E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
 /* 确保所有链接都能自适应容器宽度 */
 a {
   overflow-wrap: break-word;
@@ -233,6 +241,14 @@ body.dark-mode {
   color: var(--text-primary);
   /* 背景颜色：宇宙黑，与深色内容区域形成对比 */
   background-color: var(--background-color);
+}
+
+body.dark-mode h3 {
+  background: linear-gradient(220.55deg, #D7003A 0%, #19087E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
 }
 
 /* 流星样式 */
@@ -1850,15 +1866,14 @@ body.dark-mode .sidebar:hover {
 .widget-title {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #3c4858;
   margin: 0;
   display: flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(220.55deg, #D7003A 0%, #19087E 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+}
+
+.widget-title:not(h3) {
+  color: #3c4858;
 }
 
 .widget-icon {
@@ -2113,7 +2128,7 @@ body.dark-mode .stat-divider {
   background: rgba(255, 255, 255, 0.1);
 }
 
-body.dark-mode .widget-title {
+body.dark-mode .widget-title:not(h3) {
   color: #e0e0e0;
 }
 
@@ -2411,18 +2426,19 @@ body.dark-mode .clock-date {
   font-weight: 700;
   /* 外边距：底部1.2rem，与内容保持距离 */
   margin-bottom: 1.2rem;
-  /* 颜色：深灰色，与整体风格一�?*/
-  color: #333;
   /* 边框：底�?px主题色边框，分隔标题和内�?*/
   border-bottom: 2px solid #007bff;
   /* 内边距：底部0.8rem，与边框保持距离 */
   padding-bottom: 0.8rem;
-  /* 文本转换：大写，增加视觉层次�?*/
-  text-
   /* 字母间距�?px，增加可读�?*/
   letter-spacing: 1px;
   /* 文本对齐：居中显�?*/
   text-align: center;
+}
+
+.widget-title:not(h3) {
+  /* 颜色：深灰色，与整体风格一�?*/
+  color: #333;
   /* 背景：线性渐变下划线，增加视觉效�?*/
   background: linear-gradient(to right, transparent, #007bff, transparent) no-repeat;
   background-size: 100% 2px;
@@ -2845,13 +2861,19 @@ body.dark-mode .category-item:hover {
 
 .post-content h1,
 .post-content h2,
-.post-content h3,
 .post-content h4,
 .post-content h5,
 .post-content h6 {
   margin-top: 2.5rem;
   margin-bottom: 1.5rem;
   color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.post-content h3 {
+  margin-top: 2.5rem;
+  margin-bottom: 1.5rem;
   font-weight: 600;
   line-height: 1.3;
 }

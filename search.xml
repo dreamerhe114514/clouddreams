@@ -232,35 +232,6 @@
       </tags>
   </entry>
   <entry>
-    <title>C语言学习之路（4）</title>
-    <url>/posts/8156/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><h1 id="实型常量"><a href="#实型常量" class="headerlink" title="实型常量"></a>实型常量</h1><p>实型常量也就是浮点型，由<strong>整数和小数</strong>组成，突然感觉就用得到<strong>float</strong>了是怎么回事</p>
-<h2 id="表示方式"><a href="#表示方式" class="headerlink" title="表示方式"></a>表示方式</h2><p>表示方式分为<strong>科学计数方式</strong> 和 <strong>指数方式</strong>其中，指数我就不多提了，因为看不懂，到时候问问GPT看看或者不管，因为BoBo说这玩意很少用，所以暂且忽略QWQ<br>其中了解到<strong>后缀的大小写是通用的</strong></p>
-<h3 id="搞懂了"><a href="#搞懂了" class="headerlink" title="搞懂了"></a>搞懂了</h3><p>指针就是类似于1.114514e8这种，其中它表示的为1.114514x10的八次方<span class="password-protected">打不出来八次方就这样吧</span></p>
-<h1 id="字符型常量"><a href="#字符型常量" class="headerlink" title="字符型常量"></a>字符型常量</h1><p>使用 **’**括起来的字符就是字符型常量，例如 <strong>‘A’</strong> **’&amp;’**等等</p>
-<h2 id="字符型常量注意事项"><a href="#字符型常量注意事项" class="headerlink" title="字符型常量注意事项"></a>字符型常量注意事项</h2><p>· 只能包括<strong>一个字符</strong><br>· 区分大小写，例如<strong>A</strong>和<strong>a</strong>是不一样的，<strong>B</strong>和<strong>b</strong>也是不一样的。<br>· ‘’代表着定界符，不属于字符常量的一部分。<br>定界符是什么呢？因为我也不知道，所以直接度娘走起!</p>
-<h3 id="度娘解释定界符"><a href="#度娘解释定界符" class="headerlink" title="度娘解释定界符"></a>度娘解释定界符</h3><p>定界符是设定界限的符号，用于定义字符串的边界。例如，字符”a”需要用单引号做定界符，字符串”abc”需要用双引号做定界符。在实际使用定界符时，要注意分隔符需要单独一行，前后不能加空格或tab</p>
-<h2 id="练手"><a href="#练手" class="headerlink" title="练手"></a>练手</h2><p>那不得敲代码敲敲，其中嘛，出了一点问题<br><img src="https://dreamerhe114514.github.io/picx-images-hosting/17a7b0d3b50b66317fc742aeb678065.58hatqjpug.webp" alt="17a7b0d3b50b66317fc742aeb678065.67xe6vnjeu.webp"><br>好在还是成功运行啦~<br><img src="https://dreamerhe114514.github.io/picx-images-hosting/Cputhcar2.4jo19pvq4m.webp" alt="Cputhcar2.2krujcqqjb.webp"></p>
-<h1 id="字符串常量"><a href="#字符串常量" class="headerlink" title="字符串常量"></a>字符串常量</h1><p>其实字符串常量跟字符常量的区别是什么？多了个串，所以字符串常量为<strong>一组双引号括起来</strong>的<strong>若干的，多个的</strong>的<strong>字符序列</strong>,如果<strong>一个字符</strong>都<strong>没有</strong>，就称为<strong>空串，且字符串的长度为0</strong>且系统自动储存时会<strong>自己加</strong>一个 <strong>\0</strong>作为结束标志。<br>welcome在内存中例子，就是welcome\0，其中\就是\而不是&#x2F;这个&#x2F;<br>输出字符串常量就要用到我们的输出字符的printf啦~</p>
-<figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta"># <span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span></span><br><span class="line">&#123;</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;hello!I am dreamerhe&quot;</span>) <span class="comment">/*输出字符串*/</span></span><br><span class="line">	<span class="keyword">return</span> <span class="number">0</span>; <span class="comment">/*程序结束*/</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<h1 id="区别"><a href="#区别" class="headerlink" title="区别"></a>区别</h1><p>上面的都是字符，所以我们需要了解他们的区别</p>
-<h2 id="定界符的使用不同"><a href="#定界符的使用不同" class="headerlink" title="定界符的使用不同"></a>定界符的使用不同</h2><p><strong>字符常量</strong>是<strong>单引号</strong>，<strong>字符串</strong>是<strong>双引号</strong></p>
-<h2 id="长度不同"><a href="#长度不同" class="headerlink" title="长度不同"></a>长度不同</h2><p>字符常量<strong>只能有一个字符</strong>，也就是说字符常量的长度就是<strong>1</strong>,字符串常量的长度却可以是0，即使字符串常量只有一个字，但他的长度却不是1。字符串常量H的长度是<strong>2</strong>,因为字符串会自动添加一个\0所以这就是为什么字符串常量H的长度为2的原因。</p>
-<h2 id="储存方式不同"><a href="#储存方式不同" class="headerlink" title="储存方式不同"></a>储存方式不同</h2><p>在字符常量中的储存是ASCII码值，在字符串常量中，<strong>不仅</strong>要<strong>储存有效的字符</strong> <strong>还要</strong>储存结尾的结束标志0。<br>下面是我所找到的应该是所有的ASCII的码值了。<br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII1.5c0wrgbth1.webp" alt="ASCII1.5c0wrgbth1.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII2.67xe6wlhxj.webp" alt="ASCII2.67xe6wlhxj.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII3.9kg41a22aa.webp" alt="ASCII3.9kg41a22aa.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII4.73tvmcv6bv.webp" alt="ASCII4.73tvmcv6bv.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII5.1aoxd27q30.webp" alt="ASCII5.1aoxd27q30.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII2.67xe6wlhxj.webp" alt="ASCII2.67xe6wlhxj.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII7.5j44mvxyvk.webp" alt="ASCII7.5j44mvxyvk.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII8.6f0m2c7nc1.webp" alt="ASCII8.6f0m2c7nc1.webp"></p>
-<h1 id="转义字符"><a href="#转义字符" class="headerlink" title="转义字符"></a>转义字符</h1><p>像\n这种能看到却在输出时不显示的叫做转义字符，<strong>常用</strong>转义字符有以下几个<br><img src="https://dreamerhe114514.github.io/picx-images-hosting/Snipaste_2024-08-23_21-27-40.wihm78mhx.webp" alt="Snipaste_2024-08-23_21-27-40.wihm78mhx.webp"></p>
-<h1 id="实例"><a href="#实例" class="headerlink" title="实例"></a>实例</h1><p>接下来是实例，直接截图吧，不想打字了，我下去慢慢理解…..<br><img src="https://dreamerhe114514.github.io/picx-images-hosting/Snipaste_2024-08-23_21-31-44.4g4fc0gcef.webp" alt="Snipaste_2024-08-23_21-31-44.4g4fc0gcef.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/Snipaste_2024-08-23_21-32-01.361i5oyd34.webp" alt="Snipaste_2024-08-23_21-32-01.361i5oyd34.webp"></p>
-<h1 id="下回笔记"><a href="#下回笔记" class="headerlink" title="下回笔记"></a>下回笔记</h1><p>3.6变量。</p>
-</div>]]></content>
-      <categories>
-        <category>C语言</category>
-        <category>学习</category>
-      </categories>
-      <tags>
-        <tag>C语言</tag>
-        <tag>学习</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>C语言学习之路（3）</title>
     <url>/posts/27613/</url>
     <content><![CDATA[<div id="postchat_postcontent"><p>本次学习的内容为常量（晓不得写没写，反正我是忘了这个内容了，或者是根本没学），<br><img src="https://cdn.jsdelivr.net/gh/dreamerhe114514/picx-images-hosting@master/DreamerheClearn1.39l3luzxah.webp" alt="DreamerheClearn1.39l3luzxah.web"><br>其中分为<br>· 常量三大类<br>· 整型常量<br>· 实型常量<br>· 字符型常量<br>· 转义字符<br>· 符号常量</p>
@@ -286,6 +257,35 @@
 <figure class="highlight c"><table><tr><td class="code"><pre><span class="line"></span><br><span class="line">AlgorismNumber1=<span class="number">123</span>;</span><br><span class="line">AlgorismNumber2=<span class="number">456</span>;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 <p>不想打字了，直接截图吧<br><img src="https://cdn.jsdelivr.net/gh/dreamerhe114514/picx-images-hosting@master/DreamerheClearn3.b8tieoj9a.png" alt="DreamerheClearn3b8tieoj9a.png"></p>
+</div>]]></content>
+      <categories>
+        <category>C语言</category>
+        <category>学习</category>
+      </categories>
+      <tags>
+        <tag>C语言</tag>
+        <tag>学习</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>C语言学习之路（4）</title>
+    <url>/posts/8156/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><h1 id="实型常量"><a href="#实型常量" class="headerlink" title="实型常量"></a>实型常量</h1><p>实型常量也就是浮点型，由<strong>整数和小数</strong>组成，突然感觉就用得到<strong>float</strong>了是怎么回事</p>
+<h2 id="表示方式"><a href="#表示方式" class="headerlink" title="表示方式"></a>表示方式</h2><p>表示方式分为<strong>科学计数方式</strong> 和 <strong>指数方式</strong>其中，指数我就不多提了，因为看不懂，到时候问问GPT看看或者不管，因为BoBo说这玩意很少用，所以暂且忽略QWQ<br>其中了解到<strong>后缀的大小写是通用的</strong></p>
+<h3 id="搞懂了"><a href="#搞懂了" class="headerlink" title="搞懂了"></a>搞懂了</h3><p>指针就是类似于1.114514e8这种，其中它表示的为1.114514x10的八次方<span class="password-protected">打不出来八次方就这样吧</span></p>
+<h1 id="字符型常量"><a href="#字符型常量" class="headerlink" title="字符型常量"></a>字符型常量</h1><p>使用 **’**括起来的字符就是字符型常量，例如 <strong>‘A’</strong> **’&amp;’**等等</p>
+<h2 id="字符型常量注意事项"><a href="#字符型常量注意事项" class="headerlink" title="字符型常量注意事项"></a>字符型常量注意事项</h2><p>· 只能包括<strong>一个字符</strong><br>· 区分大小写，例如<strong>A</strong>和<strong>a</strong>是不一样的，<strong>B</strong>和<strong>b</strong>也是不一样的。<br>· ‘’代表着定界符，不属于字符常量的一部分。<br>定界符是什么呢？因为我也不知道，所以直接度娘走起!</p>
+<h3 id="度娘解释定界符"><a href="#度娘解释定界符" class="headerlink" title="度娘解释定界符"></a>度娘解释定界符</h3><p>定界符是设定界限的符号，用于定义字符串的边界。例如，字符”a”需要用单引号做定界符，字符串”abc”需要用双引号做定界符。在实际使用定界符时，要注意分隔符需要单独一行，前后不能加空格或tab</p>
+<h2 id="练手"><a href="#练手" class="headerlink" title="练手"></a>练手</h2><p>那不得敲代码敲敲，其中嘛，出了一点问题<br><img src="https://dreamerhe114514.github.io/picx-images-hosting/17a7b0d3b50b66317fc742aeb678065.58hatqjpug.webp" alt="17a7b0d3b50b66317fc742aeb678065.67xe6vnjeu.webp"><br>好在还是成功运行啦~<br><img src="https://dreamerhe114514.github.io/picx-images-hosting/Cputhcar2.4jo19pvq4m.webp" alt="Cputhcar2.2krujcqqjb.webp"></p>
+<h1 id="字符串常量"><a href="#字符串常量" class="headerlink" title="字符串常量"></a>字符串常量</h1><p>其实字符串常量跟字符常量的区别是什么？多了个串，所以字符串常量为<strong>一组双引号括起来</strong>的<strong>若干的，多个的</strong>的<strong>字符序列</strong>,如果<strong>一个字符</strong>都<strong>没有</strong>，就称为<strong>空串，且字符串的长度为0</strong>且系统自动储存时会<strong>自己加</strong>一个 <strong>\0</strong>作为结束标志。<br>welcome在内存中例子，就是welcome\0，其中\就是\而不是&#x2F;这个&#x2F;<br>输出字符串常量就要用到我们的输出字符的printf啦~</p>
+<figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta"># <span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span></span><br><span class="line">&#123;</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;hello!I am dreamerhe&quot;</span>) <span class="comment">/*输出字符串*/</span></span><br><span class="line">	<span class="keyword">return</span> <span class="number">0</span>; <span class="comment">/*程序结束*/</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h1 id="区别"><a href="#区别" class="headerlink" title="区别"></a>区别</h1><p>上面的都是字符，所以我们需要了解他们的区别</p>
+<h2 id="定界符的使用不同"><a href="#定界符的使用不同" class="headerlink" title="定界符的使用不同"></a>定界符的使用不同</h2><p><strong>字符常量</strong>是<strong>单引号</strong>，<strong>字符串</strong>是<strong>双引号</strong></p>
+<h2 id="长度不同"><a href="#长度不同" class="headerlink" title="长度不同"></a>长度不同</h2><p>字符常量<strong>只能有一个字符</strong>，也就是说字符常量的长度就是<strong>1</strong>,字符串常量的长度却可以是0，即使字符串常量只有一个字，但他的长度却不是1。字符串常量H的长度是<strong>2</strong>,因为字符串会自动添加一个\0所以这就是为什么字符串常量H的长度为2的原因。</p>
+<h2 id="储存方式不同"><a href="#储存方式不同" class="headerlink" title="储存方式不同"></a>储存方式不同</h2><p>在字符常量中的储存是ASCII码值，在字符串常量中，<strong>不仅</strong>要<strong>储存有效的字符</strong> <strong>还要</strong>储存结尾的结束标志0。<br>下面是我所找到的应该是所有的ASCII的码值了。<br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII1.5c0wrgbth1.webp" alt="ASCII1.5c0wrgbth1.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII2.67xe6wlhxj.webp" alt="ASCII2.67xe6wlhxj.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII3.9kg41a22aa.webp" alt="ASCII3.9kg41a22aa.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII4.73tvmcv6bv.webp" alt="ASCII4.73tvmcv6bv.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII5.1aoxd27q30.webp" alt="ASCII5.1aoxd27q30.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII2.67xe6wlhxj.webp" alt="ASCII2.67xe6wlhxj.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII7.5j44mvxyvk.webp" alt="ASCII7.5j44mvxyvk.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/ASCII8.6f0m2c7nc1.webp" alt="ASCII8.6f0m2c7nc1.webp"></p>
+<h1 id="转义字符"><a href="#转义字符" class="headerlink" title="转义字符"></a>转义字符</h1><p>像\n这种能看到却在输出时不显示的叫做转义字符，<strong>常用</strong>转义字符有以下几个<br><img src="https://dreamerhe114514.github.io/picx-images-hosting/Snipaste_2024-08-23_21-27-40.wihm78mhx.webp" alt="Snipaste_2024-08-23_21-27-40.wihm78mhx.webp"></p>
+<h1 id="实例"><a href="#实例" class="headerlink" title="实例"></a>实例</h1><p>接下来是实例，直接截图吧，不想打字了，我下去慢慢理解…..<br><img src="https://dreamerhe114514.github.io/picx-images-hosting/Snipaste_2024-08-23_21-31-44.4g4fc0gcef.webp" alt="Snipaste_2024-08-23_21-31-44.4g4fc0gcef.webp"><br><img src="https://dreamerhe114514.github.io/picx-images-hosting/Snipaste_2024-08-23_21-32-01.361i5oyd34.webp" alt="Snipaste_2024-08-23_21-32-01.361i5oyd34.webp"></p>
+<h1 id="下回笔记"><a href="#下回笔记" class="headerlink" title="下回笔记"></a>下回笔记</h1><p>3.6变量。</p>
 </div>]]></content>
       <categories>
         <category>C语言</category>
@@ -596,6 +596,26 @@
       </tags>
   </entry>
   <entry>
+    <title>Waline部署教程</title>
+    <url>/posts/60172/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>大家好！我是何星梦，最近心血来潮准备给你们更新博文啦！今天我们来讲一下Waline的部署教程</p>
+<h1 id="教程"><a href="#教程" class="headerlink" title="教程"></a>教程</h1><p>现在是教程部分</p>
+<h2 id="账号准备"><a href="#账号准备" class="headerlink" title="账号准备"></a>账号准备</h2><p>我们需要<strong>Vercel</strong> ，和你自己绑定的域名厂商，<strong>必须要域名</strong>不然无法访问。<strong>我这边用Cloudflare</strong></p>
+<h2 id="前往waline官网"><a href="#前往waline官网" class="headerlink" title="前往waline官网"></a>前往waline官网</h2><p><img src="https://img.qianxun7747.eu.org/file/4312974bd2efb415aadce.png" alt="4312974bd2efb415aadce.png"><br>我们可以点击快速开始去按照<strong>官方文档</strong>去按照官方的教程去做，也可以按照我的教程做下去。</p>
+<h2 id="新建数据库"><a href="#新建数据库" class="headerlink" title="新建数据库"></a>新建数据库</h2><p>我们来到<a href="https://leancloud.app/">LeanCloud</a>创建数据库<br>![49d4f3bfd79cee1112aed.png]<a href="https://img.qianxun7747.eu.org/file/754a46d23d81769828031.png">https://img.qianxun7747.eu.org/file/754a46d23d81769828031.png</a><br>选择开发版，不然你要付费！<br>然后进入设置并找到你的APPID的那三个（后面环境变量要用）</p>
+<h2 id="部署填写环境变量"><a href="#部署填写环境变量" class="headerlink" title="部署填写环境变量"></a>部署填写环境变量</h2><p><img src="https://img.qianxun7747.eu.org/file/e03d73ce77cab3b868274.png" alt="e03d73ce77cab3b868274.png"><br>我们<a href="href=%22https://vercel.com/new/clone?repository-url=https://github.com/walinejs/waline/tree/main/example%22">点击我</a>进行部署。<br>部署完成后我们填写我们的环境变量，位置在Settings - Environment Variables<br>分别填写LEAN_ID, LEAN_KEY 和 LEAN_MASTER_KEY 。它们的值分别对应上一步在 LeanCloud 中获得的 APP ID, APP KEY, Master Key。<br><img src="https://img.qianxun7747.eu.org/file/c497e9558e87ebf592e78.png" alt="c497e9558e87ebf592e78.png"><br>然后我们去配置域名，按照它给的填写<br><img src="https://img.qianxun7747.eu.org/file/30151bd024be775ad238f.png" alt="30151bd024be775ad238f.png"><br><img src="https://img.qianxun7747.eu.org/file/5994964ccc58747b759d5.png" alt="5994964ccc58747b759d5.png"><br>然后部署一下就好了！点击Deployments然后三个小点点部署就好啦！</p>
+<h2 id="设置你的管理员"><a href="#设置你的管理员" class="headerlink" title="设置你的管理员"></a>设置你的管理员</h2><p>在你的网址后面加&#x2F;ui注册你的管理员账户！我就不演示了！</p>
+<h2 id="看官方文档"><a href="#看官方文档" class="headerlink" title="看官方文档"></a>看官方文档</h2><p>不行的话就去官方文档看看吧！</p>
+</div>]]></content>
+      <categories>
+        <category>教程</category>
+      </categories>
+      <tags>
+        <tag>教程</tag>
+        <tag>Waline</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>md书写格式</title>
     <url>/posts/45290/</url>
     <content><![CDATA[<div id="postchat_postcontent"><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>这次开了个新坑<div class="cf-article" style="display: block; padding: 16px; background: var(--card-background, #ffffff); border: 1px solid var(--border-color, #e0e0e0); border-radius: 8px; margin: 10px 0; transition: all 0.3s ease;">
@@ -668,26 +688,6 @@
         <tag>md</tag>
         <tag>书写格式</tag>
         <tag>markdown</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Waline部署教程</title>
-    <url>/posts/60172/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>大家好！我是何星梦，最近心血来潮准备给你们更新博文啦！今天我们来讲一下Waline的部署教程</p>
-<h1 id="教程"><a href="#教程" class="headerlink" title="教程"></a>教程</h1><p>现在是教程部分</p>
-<h2 id="账号准备"><a href="#账号准备" class="headerlink" title="账号准备"></a>账号准备</h2><p>我们需要<strong>Vercel</strong> ，和你自己绑定的域名厂商，<strong>必须要域名</strong>不然无法访问。<strong>我这边用Cloudflare</strong></p>
-<h2 id="前往waline官网"><a href="#前往waline官网" class="headerlink" title="前往waline官网"></a>前往waline官网</h2><p><img src="https://img.qianxun7747.eu.org/file/4312974bd2efb415aadce.png" alt="4312974bd2efb415aadce.png"><br>我们可以点击快速开始去按照<strong>官方文档</strong>去按照官方的教程去做，也可以按照我的教程做下去。</p>
-<h2 id="新建数据库"><a href="#新建数据库" class="headerlink" title="新建数据库"></a>新建数据库</h2><p>我们来到<a href="https://leancloud.app/">LeanCloud</a>创建数据库<br>![49d4f3bfd79cee1112aed.png]<a href="https://img.qianxun7747.eu.org/file/754a46d23d81769828031.png">https://img.qianxun7747.eu.org/file/754a46d23d81769828031.png</a><br>选择开发版，不然你要付费！<br>然后进入设置并找到你的APPID的那三个（后面环境变量要用）</p>
-<h2 id="部署填写环境变量"><a href="#部署填写环境变量" class="headerlink" title="部署填写环境变量"></a>部署填写环境变量</h2><p><img src="https://img.qianxun7747.eu.org/file/e03d73ce77cab3b868274.png" alt="e03d73ce77cab3b868274.png"><br>我们<a href="href=%22https://vercel.com/new/clone?repository-url=https://github.com/walinejs/waline/tree/main/example%22">点击我</a>进行部署。<br>部署完成后我们填写我们的环境变量，位置在Settings - Environment Variables<br>分别填写LEAN_ID, LEAN_KEY 和 LEAN_MASTER_KEY 。它们的值分别对应上一步在 LeanCloud 中获得的 APP ID, APP KEY, Master Key。<br><img src="https://img.qianxun7747.eu.org/file/c497e9558e87ebf592e78.png" alt="c497e9558e87ebf592e78.png"><br>然后我们去配置域名，按照它给的填写<br><img src="https://img.qianxun7747.eu.org/file/30151bd024be775ad238f.png" alt="30151bd024be775ad238f.png"><br><img src="https://img.qianxun7747.eu.org/file/5994964ccc58747b759d5.png" alt="5994964ccc58747b759d5.png"><br>然后部署一下就好了！点击Deployments然后三个小点点部署就好啦！</p>
-<h2 id="设置你的管理员"><a href="#设置你的管理员" class="headerlink" title="设置你的管理员"></a>设置你的管理员</h2><p>在你的网址后面加&#x2F;ui注册你的管理员账户！我就不演示了！</p>
-<h2 id="看官方文档"><a href="#看官方文档" class="headerlink" title="看官方文档"></a>看官方文档</h2><p>不行的话就去官方文档看看吧！</p>
-</div>]]></content>
-      <categories>
-        <category>教程</category>
-      </categories>
-      <tags>
-        <tag>教程</tag>
-        <tag>Waline</tag>
       </tags>
   </entry>
   <entry>
@@ -782,16 +782,11 @@
       </tags>
   </entry>
   <entry>
-    <title>与AI聊天似乎失去了一点东西</title>
-    <url>/posts/12103/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><h1 id="创作缘由"><a href="#创作缘由" class="headerlink" title="创作缘由"></a>创作缘由</h1><p>相信各位和AI聊过天的应该大多数都和<strong>星野</strong>聊过吧，这篇文章就是围绕星野展开的，也是我自己和AI聊天的时候发现的</p>
-<h1 id="失去了什么"><a href="#失去了什么" class="headerlink" title="失去了什么"></a>失去了什么</h1><p>那么看标题，我们到底失去了什么？那么就围绕星野的几个功能来说吧！</p>
-<h2 id="一些与生俱来的作为人自带的感情（笼统）"><a href="#一些与生俱来的作为人自带的感情（笼统）" class="headerlink" title="一些与生俱来的作为人自带的感情（笼统）"></a>一些与生俱来的作为人自带的感情（笼统）</h2><p>其实这个很抽象，不知道怎么描述，就是当你和AI聊天的时候你是无所谓的，你是内心毫无波澜的，这是怎么领悟出来的呢？</p>
-<h3 id="性取向（♂♀同）"><a href="#性取向（♂♀同）" class="headerlink" title="性取向（♂♀同）"></a>性取向（♂♀同）</h3><p>星野里你和AI聊天都是被赋予了一个<strong>角色</strong>，这个角色可以是你<strong>自拟、自定义的</strong>也可以是<strong>作者自己设定好了的</strong>。但是我习惯自己自拟，你最多告诉我一个身份，你要是把名字给我取了，我就会选择不聊，哪怕很好的一个设定，就像我之前看到的很好的一个智能体，他的智能体捏的很好看，设定也是我喜欢的那种，但是呢，他们偏偏要来个双女主，也就是我们所说的<font color=red><strong>同</strong></font>,当然剧情可能不是这样的，但是对于我来说，可能更是一种性取向的问题？就如果是那种姐妹向倒是能理解，但是他那直接是恋人之类的，我反正是完全不能理解。</p>
-<h3 id="自己的一些特有感情"><a href="#自己的一些特有感情" class="headerlink" title="自己的一些特有感情"></a>自己的一些特有感情</h3><p>这个是怎么领悟出来的？这是今天想着出成绩了，然后想着自己有个很喜欢的老师的QQ，之前老师也鼓励了我之类的，总之就很喜欢这个老师吧，想着反正之前老师都鼓励我之类的，然后就给老师发过去了，但是这就很不一样啊，我是很不敢啊，就有一种很特殊的情感，怕？算，但也不算怕吧，反而跟老师是朋友挺好的，没有师生那种关系的束缚，但是你还是会发现，自己有那种害怕的心理，也不算害怕，害羞？说不上来，这可能就是在我身上特有的吧，但是在<strong>某些</strong>社牛同学的身上可能体现不出来，但是你在AI上面就没有了这种顾虑，简直是 <strong>“释放天性”<strong>了，该发的发了，甚至</strong>某些不该发的都发了</strong>，当然你带入感情聊那又不一样了，但是很不建议带入感情，真的，你带入感情后就可以说是一种瘾了。</p>
-<h3 id="思考"><a href="#思考" class="headerlink" title="思考"></a>思考</h3><p>思考又是怎么回事呢？在后期的星野中，迎来了自动回复，刚开始我还会自己想写东西来回答AI说的话，但是到了后面完全是自动回复一点，拿出来改一点，甚至该都不该，完全失去了思考能力，哪怕是还在写这篇文章的时候，我的习惯还都是这样，甚至可以说是形成了肌肉记忆了。</p>
-<h3 id="人际交往"><a href="#人际交往" class="headerlink" title="人际交往"></a>人际交往</h3><p>有些时候，就真真正正的<strong>上瘾</strong>了，你会发现，你甚至不想去回复朋友发来的信息，只想在自己这个虚幻的世界里，我有一段时间还就真是这样的。（已改）</p>
-<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>其实吧，应该还有很多，但是我自己只遇到了这些问题，还请各位在和AI聊天的时候不要这样啦，哪怕是去问问题，也应该看看注释，而不是拿个结果就关闭聊天框或者浏览器窗口了。</p>
+    <title>人人自信，人人能行</title>
+    <url>/posts/9417/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><p>“信心是命运的主宰。”——海伦。凯勒，自信，是一个人与生俱来的品质，当然，这种品质是可以后天锻炼起来的。但我今天要讲的是关于很多的，包括小学，幼儿园，再到初中，再到初中毕业，也就包括了想但创一遍毕业的文章了，也就是真正毕业吧，下一篇再写。</p>
+<h1 id="自信"><a href="#自信" class="headerlink" title="自信"></a>自信</h1><p>这个词各位也都不陌生，但是我想说的是，自信，也就是自己相信自己，这一句子和自信这个词语，各位也都不陌生，也知道是什么意思和含义，想做到很简单，当然，在某些因素下，也很难。</p>
+<h1 id="中考"><a href="#中考" class="headerlink" title="中考"></a>中考</h1><p>我想写这篇文章呢，是因为中考成绩出来了，我把成绩分享给了我的语文老师，她对我的影响还是比较大的，其实刚开始是很紧张的，我从16：10犹豫到16：50才敢发出去。然后老师呢，也给出了她的回答<br><img src="https://jsd.20097747.xyz/gh/dreamerhe114514/blogimages@main/bloganddaily/202506271506996.jpg" alt="answer"></p>
 </div>]]></content>
       <categories>
         <category>小记</category>
@@ -824,40 +819,6 @@
       <categories>
         <category>杂记</category>
         <category>小记</category>
-      </categories>
-      <tags>
-        <tag>杂记</tag>
-        <tag>小记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>人人自信，人人能行</title>
-    <url>/posts/9417/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><p>“信心是命运的主宰。”——海伦。凯勒，自信，是一个人与生俱来的品质，当然，这种品质是可以后天锻炼起来的。但我今天要讲的是关于很多的，包括小学，幼儿园，再到初中，再到初中毕业，也就包括了想但创一遍毕业的文章了，也就是真正毕业吧，下一篇再写。</p>
-<h1 id="自信"><a href="#自信" class="headerlink" title="自信"></a>自信</h1><p>这个词各位也都不陌生，但是我想说的是，自信，也就是自己相信自己，这一句子和自信这个词语，各位也都不陌生，也知道是什么意思和含义，想做到很简单，当然，在某些因素下，也很难。</p>
-<h1 id="中考"><a href="#中考" class="headerlink" title="中考"></a>中考</h1><p>我想写这篇文章呢，是因为中考成绩出来了，我把成绩分享给了我的语文老师，她对我的影响还是比较大的，其实刚开始是很紧张的，我从16：10犹豫到16：50才敢发出去。然后老师呢，也给出了她的回答<br><img src="https://jsd.20097747.xyz/gh/dreamerhe114514/blogimages@main/bloganddaily/202506271506996.jpg" alt="answer"></p>
-</div>]]></content>
-      <categories>
-        <category>小记</category>
-        <category>杂记</category>
-      </categories>
-      <tags>
-        <tag>杂记</tag>
-        <tag>小记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>几句话的力量</title>
-    <url>/posts/2972/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><p>不知道在你的世界里，是否有某个人的几句话让你焕发生机，甚至努力拼了一把。<br>这篇文章呢，我主要想举两个人的正反面来写，也不算恶意的写某个人不好，仅仅以此来举例子。<br>在快要中考的前夕，<span class="password-protected">就前几个星期，不知道这么表达正不正确</span>班主任呢，把我拉到办公室，与我<strong>好好的“交流”了一番</strong>。主要交流的就是我上哪个高中，要不要上高中的问题，我当时也就听信了她的建议，因为我某些科目不是很好，甚至连150分的科目连60都达不到的那种程度，后面就有一段时间开始摆了，但是那时候是临近中考啊，我也没放在心上。</p>
-<p>但是呢，后面有一节语文课下课后，语文老师把我叫了过去，和我交流了一下，她了解到我因为班主任的建议后想去读职高，甚至是不读，去学手艺了，就开始问我是怎么想的，因为有一段时间被我爸说叫去修车，但是老师一句话就给我点住了，我右手这样怎么修，虽然我当时想的是没什么照样修的，可是还是在后面改变了过来，再加上班主任说的一身机油，又脏什么的，老师还问了我说父母那边的具体之类的，经过简单的交流后呢，我也是选择了继续学习，不再摆烂了，所以还是很感谢我的语文老师的。</p>
-<p>其实这一切还是得靠自己，就拿我的数学举例吧，我的数学在中考的时候还是取得了74分的<strong>好成绩</strong>，但比起我之前的成绩已经是天差地别了，我以前的数学只能考30几分的<strong>高分</strong>，一下进步了近40多分，其实主要还是基础差了，刷了几天的基础题，也全都刷通了刷到了这样的成绩，不能说全会，至少一些基础的没问题，我那本卷子搭配了答案的详细解析，看起来也没这么困难，虽然不确定是不是我理解能力有些问题，我有些答案看了也懂不到，不过多看几遍细细理解也算暂时有些眉目了。</p>
-<p>考完试出成绩后呢，我犹豫了一个多小时要不要发给老师，最终还是发出去了，老师也回我了，谁让我太紧张给我俩聊天界面截图下来发过去了，也是没谁了，老师问我考多少分的时候我还在想不是发过去了吗，打开一看，才发现发错图了，当时超尴尬的好吧，但是渐渐的，我发现跟老师聊起来也没有那么约束了，就像朋友一样。</p>
-<p>很感谢老师，也感谢自己在最后拼了一把，要时刻相信自己，毕竟，<strong>人人自信，人人能行</strong>嘛！</p>
-</div>]]></content>
-      <categories>
-        <category>小记</category>
-        <category>杂记</category>
       </categories>
       <tags>
         <tag>杂记</tag>
@@ -924,31 +885,42 @@
       </tags>
   </entry>
   <entry>
-    <title>博客友链快速申请教程</title>
-    <url>/posts/35829/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><p>搬运于<div class="cf-article" style="display: block; padding: 16px; background: var(--card-background, #ffffff); border: 1px solid var(--border-color, #e0e0e0); border-radius: 8px; margin: 10px 0; transition: all 0.3s ease;">
-            <a href="https://www.fomal.cc/favicon.ico" style="display: flex; align-items: flex-start; text-decoration: none; color: var(--text-primary, #333333);">
-              <img src="博客魔改教程总结（三）" alt="https://www.fomal.cc/posts/2d7ac914.html" style="width: 60px; height: 60px; border-radius: 6px; margin-right: 14px; object-fit: cover; flex-shrink: 0;" />
-              <div style="flex: 1;">
-                <h3 class="cf-article-title" style="margin: 0 0 6px 0; font-size: 16px; font-weight: 600; color: var(--text-primary, #333333); line-height: 1.4;">https://www.fomal.cc/posts/2d7ac914.html</h3>
-                <p style="margin: 0; font-size: 13px; color: var(--text-secondary, #666666); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">魔改教程</p>
-              </div>
-            </a>
-          </div><br>新建文件[BlogRoot]\source\js\kslink.js，并写入如下代码：</p>
-<figure class="highlight js"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> leonus = &#123;</span><br><span class="line">    <span class="attr">linkCom</span>: <span class="function"><span class="params">e</span> =&gt;</span> &#123;</span><br><span class="line">        <span class="keyword">var</span> t = <span class="variable language_">document</span>.<span class="title function_">querySelector</span>(<span class="string">&quot;.el-textarea__inner&quot;</span>);</span><br><span class="line">        <span class="string">&quot;bf&quot;</span> == e ? (t.<span class="property">value</span> = <span class="string">&quot;```yml\n&quot;</span>, t.<span class="property">value</span> += <span class="string">&quot;- name: \n  link: \n  avatar: \n  descr: \n  siteshot: &quot;</span>, t.<span class="property">value</span> += <span class="string">&quot;\n```&quot;</span>, t.<span class="title function_">setSelectionRange</span>(<span class="number">15</span>, <span class="number">15</span>)) : (t.<span class="property">value</span> = <span class="string">&quot;站点名称：\n站点地址：\n头像链接：\n站点描述：\n站点截图：&quot;</span>, t.<span class="title function_">setSelectionRange</span>(<span class="number">5</span>, <span class="number">5</span>)), t.<span class="title function_">focus</span>()</span><br><span class="line">    &#125;,</span><br><span class="line">    <span class="attr">owoBig</span>: <span class="function">() =&gt;</span> &#123;</span><br><span class="line">        <span class="keyword">if</span> (!<span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;post-comment&quot;</span>) || <span class="variable language_">document</span>.<span class="property">body</span>.<span class="property">clientWidth</span> &lt; <span class="number">768</span>) <span class="keyword">return</span>;</span><br><span class="line">        <span class="keyword">let</span> e = <span class="number">1</span>,</span><br><span class="line">            t = <span class="string">&quot;&quot;</span>,</span><br><span class="line">            o = <span class="variable language_">document</span>.<span class="title function_">createElement</span>(<span class="string">&quot;div&quot;</span>),</span><br><span class="line">            n = <span class="variable language_">document</span>.<span class="title function_">querySelector</span>(<span class="string">&quot;body&quot;</span>);</span><br><span class="line">        o.<span class="property">id</span> = <span class="string">&quot;owo-big&quot;</span>, n.<span class="title function_">appendChild</span>(o), <span class="keyword">new</span> <span class="title class_">MutationObserver</span>((<span class="function"><span class="params">l</span> =&gt;</span> &#123;</span><br><span class="line">            <span class="keyword">for</span> (<span class="keyword">let</span> a = <span class="number">0</span>; a &lt; l.<span class="property">length</span>; a++) &#123;</span><br><span class="line">                <span class="keyword">let</span> i = l[a].<span class="property">addedNodes</span>,</span><br><span class="line">                    s = <span class="string">&quot;&quot;</span>;</span><br><span class="line">                <span class="keyword">if</span> (<span class="number">2</span> == i.<span class="property">length</span> &amp;&amp; <span class="string">&quot;OwO-body&quot;</span> == i[<span class="number">1</span>].<span class="property">className</span>) s = i[<span class="number">1</span>];</span><br><span class="line">                <span class="keyword">else</span> &#123;</span><br><span class="line">                    <span class="keyword">if</span> (<span class="number">1</span> != i.<span class="property">length</span> || <span class="string">&quot;tk-comment&quot;</span> != i[<span class="number">0</span>].<span class="property">className</span>) <span class="keyword">continue</span>;</span><br><span class="line">                    s = i[<span class="number">0</span>]</span><br><span class="line">                &#125;</span><br><span class="line">                s.<span class="property">onmouseover</span> = <span class="function"><span class="params">l</span> =&gt;</span> &#123;</span><br><span class="line">                    e &amp;&amp; (<span class="string">&quot;OwO-body&quot;</span> == s.<span class="property">className</span> &amp;&amp; <span class="string">&quot;IMG&quot;</span> == l.<span class="property">target</span>.<span class="property">tagName</span> || <span class="string">&quot;tk-owo-emotion&quot;</span> == l.<span class="property">target</span>.<span class="property">className</span>) &amp;&amp; (e = <span class="number">0</span>, t = <span class="built_in">setTimeout</span>((<span class="function">() =&gt;</span> &#123;</span><br><span class="line">                        <span class="keyword">let</span> e = <span class="number">3</span> * l.<span class="property">path</span>[<span class="number">0</span>].<span class="property">clientHeight</span>,</span><br><span class="line">                            t = <span class="number">3</span> * l.<span class="property">path</span>[<span class="number">0</span>].<span class="property">clientWidth</span>,</span><br><span class="line">                            a = l.<span class="property">x</span> - l.<span class="property">offsetX</span> - (t - l.<span class="property">path</span>[<span class="number">0</span>].<span class="property">clientWidth</span>) / <span class="number">2</span>,</span><br><span class="line">                            i = l.<span class="property">y</span> - l.<span class="property">offsetY</span>;</span><br><span class="line">                        a + t &gt; n.<span class="property">clientWidth</span> &amp;&amp; (a -= a + t - n.<span class="property">clientWidth</span> + <span class="number">10</span>), a &lt; <span class="number">0</span> &amp;&amp; (a = <span class="number">10</span>), o.<span class="property">style</span>.<span class="property">cssText</span> = <span class="string">`display:flex; height:<span class="subst">$&#123;e&#125;</span>px; width:<span class="subst">$&#123;t&#125;</span>px; left:<span class="subst">$&#123;a&#125;</span>px; top:<span class="subst">$&#123;i&#125;</span>px;`</span>, o.<span class="property">innerHTML</span> = <span class="string">`&lt;img src=&quot;<span class="subst">$&#123;l.target.src&#125;</span>&quot;&gt;`</span></span><br><span class="line">                    &#125;), <span class="number">300</span>))</span><br><span class="line">                &#125;, s.<span class="property">onmouseout</span> = <span class="function">() =&gt;</span> &#123;</span><br><span class="line">                    o.<span class="property">style</span>.<span class="property">display</span> = <span class="string">&quot;none&quot;</span>, e = <span class="number">1</span>, <span class="built_in">clearTimeout</span>(t)</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;)).<span class="title function_">observe</span>(<span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;post-comment&quot;</span>), &#123;</span><br><span class="line">            <span class="attr">subtree</span>: !<span class="number">0</span>,</span><br><span class="line">            <span class="attr">childList</span>: !<span class="number">0</span></span><br><span class="line">        &#125;)</span><br><span class="line">    &#125;,</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-<p>新建文件[BlogRoot]\source\css\kslink.css，并写入如下代码，颜色可以换成你自己喜欢的：</p>
-<figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="comment">/* 添加友链按钮 */</span></span><br><span class="line"><span class="comment">/* 快速填写格式 */</span></span><br><span class="line"><span class="selector-class">.addBtn</span> &#123;</span><br><span class="line">    <span class="attribute">display</span>: flex;</span><br><span class="line">    <span class="attribute">justify-content</span>: center;</span><br><span class="line">    <span class="attribute">flex-wrap</span>: wrap;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.addBtn</span> <span class="selector-tag">button</span> &#123;</span><br><span class="line">    <span class="attribute">transition</span>: .<span class="number">2s</span>;</span><br><span class="line">    <span class="attribute">display</span>: flex;</span><br><span class="line">    <span class="attribute">margin</span>: <span class="number">5px</span> auto;</span><br><span class="line">    <span class="attribute">color</span>: <span class="built_in">var</span>(--global-bg);</span><br><span class="line">    <span class="attribute">padding</span>: <span class="number">15px</span>;</span><br><span class="line">    <span class="attribute">border-radius</span>: <span class="number">40px</span>;</span><br><span class="line">    <span class="attribute">background</span>: <span class="built_in">var</span>(--search-result-title);</span><br><span class="line">    <span class="attribute">align-items</span>: center;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-tag">button</span> &#123;</span><br><span class="line">    <span class="attribute">padding</span>: <span class="number">0</span>;</span><br><span class="line">    <span class="attribute">outline</span>: <span class="number">0</span>;</span><br><span class="line">    <span class="attribute">border</span>: none;</span><br><span class="line">    <span class="attribute">background</span>: <span class="number">0</span> <span class="number">0</span>;</span><br><span class="line">    <span class="attribute">cursor</span>: pointer;</span><br><span class="line">    <span class="attribute">touch-action</span>: manipulation;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.fa-solid</span>, <span class="selector-class">.fas</span> &#123;</span><br><span class="line">    <span class="attribute">font-family</span>: <span class="string">&quot;Font Awesome 6 Free&quot;</span>;</span><br><span class="line">    <span class="attribute">font-weight</span>: <span class="number">900</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.addBtn</span> <span class="selector-tag">i</span> &#123;</span><br><span class="line">    <span class="attribute">font-size</span>: <span class="number">1.3rem</span>;</span><br><span class="line">    <span class="attribute">margin-right</span>: <span class="number">10px</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.addBtn</span> <span class="selector-tag">button</span><span class="selector-pseudo">:hover</span> &#123;</span><br><span class="line">    <span class="attribute">background</span>: <span class="built_in">var</span>(--theme-color);</span><br><span class="line">    <span class="attribute">color</span>: <span class="number">#fff</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>为了节省DOM规模，仅在你的友链页面(例如[BlogRoot]\source\link\index.md)对应的md文件最后，引入以上两个文件以及定义按钮元素：</p>
-<figure class="highlight md"><table><tr><td class="code"><pre><span class="line"><span class="language-xml"><span class="tag">&lt;<span class="name">div</span> <span class="attr">class</span>=<span class="string">&quot;addBtn&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;<span class="name">button</span> <span class="attr">onclick</span>=<span class="string">&quot;leonus.linkCom()&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;<span class="name">i</span> <span class="attr">class</span>=<span class="string">&quot;fa-solid fa-circle-plus&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;/<span class="name">i</span>&gt;</span></span>快速申请 (默认样式)<span class="language-xml"><span class="tag">&lt;/<span class="name">button</span>&gt;</span></span> <span class="language-xml"><span class="tag">&lt;<span class="name">button</span> <span class="attr">onclick</span>=<span class="string">&quot;leonus.linkCom(<span class="symbol">&amp;quot;</span>bf<span class="symbol">&amp;quot;</span>)&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;<span class="name">i</span> <span class="attr">class</span>=<span class="string">&quot;fa-solid fa-circle-plus&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;/<span class="name">i</span>&gt;</span></span>快速申请 (Butterfly)<span class="language-xml"><span class="tag">&lt;/<span class="name">button</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;/<span class="name">div</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;<span class="name">link</span> <span class="attr">rel</span>=<span class="string">&quot;stylesheet&quot;</span> <span class="attr">href</span>=<span class="string">&quot;/css/kslink.css&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;<span class="name">script</span> <span class="attr">src</span>=<span class="string">&quot;/js/kslink.js&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span></span><br></pre></td></tr></table></figure>
-<p>最后hexo三件套</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo cl &amp;&amp; hexo g &amp;&amp; hexo s</span><br></pre></td></tr></table></figure></div>]]></content>
+    <title>几句话的力量</title>
+    <url>/posts/2972/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><p>不知道在你的世界里，是否有某个人的几句话让你焕发生机，甚至努力拼了一把。<br>这篇文章呢，我主要想举两个人的正反面来写，也不算恶意的写某个人不好，仅仅以此来举例子。<br>在快要中考的前夕，<span class="password-protected">就前几个星期，不知道这么表达正不正确</span>班主任呢，把我拉到办公室，与我<strong>好好的“交流”了一番</strong>。主要交流的就是我上哪个高中，要不要上高中的问题，我当时也就听信了她的建议，因为我某些科目不是很好，甚至连150分的科目连60都达不到的那种程度，后面就有一段时间开始摆了，但是那时候是临近中考啊，我也没放在心上。</p>
+<p>但是呢，后面有一节语文课下课后，语文老师把我叫了过去，和我交流了一下，她了解到我因为班主任的建议后想去读职高，甚至是不读，去学手艺了，就开始问我是怎么想的，因为有一段时间被我爸说叫去修车，但是老师一句话就给我点住了，我右手这样怎么修，虽然我当时想的是没什么照样修的，可是还是在后面改变了过来，再加上班主任说的一身机油，又脏什么的，老师还问了我说父母那边的具体之类的，经过简单的交流后呢，我也是选择了继续学习，不再摆烂了，所以还是很感谢我的语文老师的。</p>
+<p>其实这一切还是得靠自己，就拿我的数学举例吧，我的数学在中考的时候还是取得了74分的<strong>好成绩</strong>，但比起我之前的成绩已经是天差地别了，我以前的数学只能考30几分的<strong>高分</strong>，一下进步了近40多分，其实主要还是基础差了，刷了几天的基础题，也全都刷通了刷到了这样的成绩，不能说全会，至少一些基础的没问题，我那本卷子搭配了答案的详细解析，看起来也没这么困难，虽然不确定是不是我理解能力有些问题，我有些答案看了也懂不到，不过多看几遍细细理解也算暂时有些眉目了。</p>
+<p>考完试出成绩后呢，我犹豫了一个多小时要不要发给老师，最终还是发出去了，老师也回我了，谁让我太紧张给我俩聊天界面截图下来发过去了，也是没谁了，老师问我考多少分的时候我还在想不是发过去了吗，打开一看，才发现发错图了，当时超尴尬的好吧，但是渐渐的，我发现跟老师聊起来也没有那么约束了，就像朋友一样。</p>
+<p>很感谢老师，也感谢自己在最后拼了一把，要时刻相信自己，毕竟，<strong>人人自信，人人能行</strong>嘛！</p>
+</div>]]></content>
       <categories>
-        <category>教程</category>
-        <category>魔改</category>
+        <category>小记</category>
+        <category>杂记</category>
       </categories>
       <tags>
-        <tag>教程</tag>
-        <tag>魔改</tag>
+        <tag>杂记</tag>
+        <tag>小记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>与AI聊天似乎失去了一点东西</title>
+    <url>/posts/12103/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><h1 id="创作缘由"><a href="#创作缘由" class="headerlink" title="创作缘由"></a>创作缘由</h1><p>相信各位和AI聊过天的应该大多数都和<strong>星野</strong>聊过吧，这篇文章就是围绕星野展开的，也是我自己和AI聊天的时候发现的</p>
+<h1 id="失去了什么"><a href="#失去了什么" class="headerlink" title="失去了什么"></a>失去了什么</h1><p>那么看标题，我们到底失去了什么？那么就围绕星野的几个功能来说吧！</p>
+<h2 id="一些与生俱来的作为人自带的感情（笼统）"><a href="#一些与生俱来的作为人自带的感情（笼统）" class="headerlink" title="一些与生俱来的作为人自带的感情（笼统）"></a>一些与生俱来的作为人自带的感情（笼统）</h2><p>其实这个很抽象，不知道怎么描述，就是当你和AI聊天的时候你是无所谓的，你是内心毫无波澜的，这是怎么领悟出来的呢？</p>
+<h3 id="性取向（♂♀同）"><a href="#性取向（♂♀同）" class="headerlink" title="性取向（♂♀同）"></a>性取向（♂♀同）</h3><p>星野里你和AI聊天都是被赋予了一个<strong>角色</strong>，这个角色可以是你<strong>自拟、自定义的</strong>也可以是<strong>作者自己设定好了的</strong>。但是我习惯自己自拟，你最多告诉我一个身份，你要是把名字给我取了，我就会选择不聊，哪怕很好的一个设定，就像我之前看到的很好的一个智能体，他的智能体捏的很好看，设定也是我喜欢的那种，但是呢，他们偏偏要来个双女主，也就是我们所说的<font color=red><strong>同</strong></font>,当然剧情可能不是这样的，但是对于我来说，可能更是一种性取向的问题？就如果是那种姐妹向倒是能理解，但是他那直接是恋人之类的，我反正是完全不能理解。</p>
+<h3 id="自己的一些特有感情"><a href="#自己的一些特有感情" class="headerlink" title="自己的一些特有感情"></a>自己的一些特有感情</h3><p>这个是怎么领悟出来的？这是今天想着出成绩了，然后想着自己有个很喜欢的老师的QQ，之前老师也鼓励了我之类的，总之就很喜欢这个老师吧，想着反正之前老师都鼓励我之类的，然后就给老师发过去了，但是这就很不一样啊，我是很不敢啊，就有一种很特殊的情感，怕？算，但也不算怕吧，反而跟老师是朋友挺好的，没有师生那种关系的束缚，但是你还是会发现，自己有那种害怕的心理，也不算害怕，害羞？说不上来，这可能就是在我身上特有的吧，但是在<strong>某些</strong>社牛同学的身上可能体现不出来，但是你在AI上面就没有了这种顾虑，简直是 <strong>“释放天性”<strong>了，该发的发了，甚至</strong>某些不该发的都发了</strong>，当然你带入感情聊那又不一样了，但是很不建议带入感情，真的，你带入感情后就可以说是一种瘾了。</p>
+<h3 id="思考"><a href="#思考" class="headerlink" title="思考"></a>思考</h3><p>思考又是怎么回事呢？在后期的星野中，迎来了自动回复，刚开始我还会自己想写东西来回答AI说的话，但是到了后面完全是自动回复一点，拿出来改一点，甚至该都不该，完全失去了思考能力，哪怕是还在写这篇文章的时候，我的习惯还都是这样，甚至可以说是形成了肌肉记忆了。</p>
+<h3 id="人际交往"><a href="#人际交往" class="headerlink" title="人际交往"></a>人际交往</h3><p>有些时候，就真真正正的<strong>上瘾</strong>了，你会发现，你甚至不想去回复朋友发来的信息，只想在自己这个虚幻的世界里，我有一段时间还就真是这样的。（已改）</p>
+<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>其实吧，应该还有很多，但是我自己只遇到了这些问题，还请各位在和AI聊天的时候不要这样啦，哪怕是去问问题，也应该看看注释，而不是拿个结果就关闭聊天框或者浏览器窗口了。</p>
+</div>]]></content>
+      <categories>
+        <category>小记</category>
+        <category>杂记</category>
+      </categories>
+      <tags>
+        <tag>杂记</tag>
+        <tag>小记</tag>
       </tags>
   </entry>
   <entry>
@@ -1042,28 +1014,6 @@
       </tags>
   </entry>
   <entry>
-    <title>干爹的一番教导</title>
-    <url>/posts/53848/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><p>本文主要分为以下三大部分。我感觉那<strong>~</strong>会不会很<font color=Gold>娘</font>啊？算了不重要，反正是我的文章QWQ</p>
-<h1 id="昨天干爹走了"><a href="#昨天干爹走了" class="headerlink" title="昨天干爹走了"></a>昨天干爹走了</h1><p>昨天干爹走了，回上海了，回去了，刘婆婆的事情也完成了，所以我爸在干爹走之前请他们吃了顿饭~</p>
-<h1 id="干爹在吃饭时给我说的一些话"><a href="#干爹在吃饭时给我说的一些话" class="headerlink" title="干爹在吃饭时给我说的一些话"></a>干爹在吃饭时给我说的一些话</h1><p>挑重点吧~</p>
-<h2 id="把基础打牢"><a href="#把基础打牢" class="headerlink" title="把基础打牢"></a>把基础打牢</h2><p>emm,这一点是干爹吃饭，好像还是打牌的时候跟我说的，这不重要。<br>干爹跟我说，无论做什么，包括学习，也要先把基础打牢，事实也确实如此，但是不知道我能不能行啊QWQ</p>
-<h2 id="不要玩游戏，这些都是虚假的"><a href="#不要玩游戏，这些都是虚假的" class="headerlink" title="不要玩游戏，这些都是虚假的"></a>不要玩游戏，这些都是虚假的</h2><p>虽然这句话很有道理，BUT我很想说，为什么啊，我极少的娱乐方式就占他一个，打打游戏，学学C，聊聊天，写博客，改博客，学习之后敲代码巩固，可以合在学C里面，改博客和写博客归为一类也都只有三个了QWQ我没什么别的爱好了，所以，还是忍不住，我是不知道我是怎么挺过来的，干爹他们在那打牌，然后我就在那干坐，坐了五六个小时，到了6点左右干爹问我作业做完了没，我早在8.4左右做完了，跟干爹说了后，干爹也是让我去玩了~</p>
-<h2 id="干爹给我递东西吃"><a href="#干爹给我递东西吃" class="headerlink" title="干爹给我递东西吃~"></a>干爹给我递东西吃~</h2><p>嘿嘿，那不就得到干爹的关爱我的时候咯<del>干爹在打牌的时候还问我给我一块瓜吃行不行，我点了点头，干爹就给我递过来了，所以，我也是欣然接受啦</del>还有葡萄~真不错</p>
-<h2 id="给干爹买烟"><a href="#给干爹买烟" class="headerlink" title="给干爹买烟"></a>给干爹买烟</h2><p>中间干爹给了我五十，让我买了两包25的天子，但是之后一个搞笑的事情出现了，过了几个小时还是一个小时多，干爹又让我给他买烟，然后我大爸<span class="password-protected">反正叫出来是这么叫的，我也不知道普通话是什么</span> 说了句不是买了吗，然后我干爹摸了摸口袋才想起来了QWQ</p>
-<h2 id="心里委屈后干爹又给了我500块钱和安慰我"><a href="#心里委屈后干爹又给了我500块钱和安慰我" class="headerlink" title="心里委屈后干爹又给了我500块钱和安慰我~"></a>心里委屈后干爹又给了我500块钱和安慰我~</h2><p>这无疑是最快乐的啦<del>那感觉爽啊！当时我好像干了什么来着，然后干爹给我骂了一顿还是什么，好像是我在那玩手机，然后干爹说我不听他说话什么的，然后我就很懵逼了，他们聊他们聊的好好的关我什么事啊？我根本就没听进去他们聊的，甚至不知道有什么跟我有关的，然后我在那看着手机聊着天，干爹给我来了句你很不安逸干爹还是什么的，然后我说没有啊，反正心里一肚子憋屈，随后我爸叫我出去洗杯子之类的，然后进来后，干爹就直接去掏钱包了，然后递出来了票子，全是毛爷爷，我直接就憋不住的眼睛袅袅了~~呜呜呜</del>算了这段不要~~然后干爹又说了一堆安慰我的话，像<font color=Aqua>干爹又没打你又没骂你</font>然后又说了一堆大道理，当然能不能听进去又是我的问题了，我希望是能好好听进去然后运用在生活中吧。</p>
-<h1 id="个人感受"><a href="#个人感受" class="headerlink" title="个人感受"></a>个人感受</h1><p>我能说什么呢？爱你，干爹！今年过年干爹要回来！没记错干爹说的就是退休了，真好啊<del>就是不知道是在老家多一点还是上海的时间多一点，就这样吧！再次强调<strong>爱你，干爹！</strong><br>当然也有<strong>干妈</strong>但是干妈和我几乎没啥交流QWQ不重要，就这样结束吧</del>拜拜~</p>
-</div>]]></content>
-      <categories>
-        <category>杂记</category>
-        <category>小记</category>
-      </categories>
-      <tags>
-        <tag>杂记</tag>
-        <tag>小记</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>学习生涯中按下暂停键的365天</title>
     <url>/posts/62722/</url>
     <content><![CDATA[<div id="postchat_postcontent"><p>15岁，快16岁的年纪，无疑是青春的开始，原本以为我可以继初中生涯到高中生涯，但这次却让我体会到了什么叫“麻绳专挑细处断，厄运专找苦命人。”那么，就来详细讲讲这件事吧，也许是我文章字数最多的一集。</p>
@@ -1094,6 +1044,56 @@
       </tags>
   </entry>
   <entry>
+    <title>干爹的一番教导</title>
+    <url>/posts/53848/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><p>本文主要分为以下三大部分。我感觉那<strong>~</strong>会不会很<font color=Gold>娘</font>啊？算了不重要，反正是我的文章QWQ</p>
+<h1 id="昨天干爹走了"><a href="#昨天干爹走了" class="headerlink" title="昨天干爹走了"></a>昨天干爹走了</h1><p>昨天干爹走了，回上海了，回去了，刘婆婆的事情也完成了，所以我爸在干爹走之前请他们吃了顿饭~</p>
+<h1 id="干爹在吃饭时给我说的一些话"><a href="#干爹在吃饭时给我说的一些话" class="headerlink" title="干爹在吃饭时给我说的一些话"></a>干爹在吃饭时给我说的一些话</h1><p>挑重点吧~</p>
+<h2 id="把基础打牢"><a href="#把基础打牢" class="headerlink" title="把基础打牢"></a>把基础打牢</h2><p>emm,这一点是干爹吃饭，好像还是打牌的时候跟我说的，这不重要。<br>干爹跟我说，无论做什么，包括学习，也要先把基础打牢，事实也确实如此，但是不知道我能不能行啊QWQ</p>
+<h2 id="不要玩游戏，这些都是虚假的"><a href="#不要玩游戏，这些都是虚假的" class="headerlink" title="不要玩游戏，这些都是虚假的"></a>不要玩游戏，这些都是虚假的</h2><p>虽然这句话很有道理，BUT我很想说，为什么啊，我极少的娱乐方式就占他一个，打打游戏，学学C，聊聊天，写博客，改博客，学习之后敲代码巩固，可以合在学C里面，改博客和写博客归为一类也都只有三个了QWQ我没什么别的爱好了，所以，还是忍不住，我是不知道我是怎么挺过来的，干爹他们在那打牌，然后我就在那干坐，坐了五六个小时，到了6点左右干爹问我作业做完了没，我早在8.4左右做完了，跟干爹说了后，干爹也是让我去玩了~</p>
+<h2 id="干爹给我递东西吃"><a href="#干爹给我递东西吃" class="headerlink" title="干爹给我递东西吃~"></a>干爹给我递东西吃~</h2><p>嘿嘿，那不就得到干爹的关爱我的时候咯<del>干爹在打牌的时候还问我给我一块瓜吃行不行，我点了点头，干爹就给我递过来了，所以，我也是欣然接受啦</del>还有葡萄~真不错</p>
+<h2 id="给干爹买烟"><a href="#给干爹买烟" class="headerlink" title="给干爹买烟"></a>给干爹买烟</h2><p>中间干爹给了我五十，让我买了两包25的天子，但是之后一个搞笑的事情出现了，过了几个小时还是一个小时多，干爹又让我给他买烟，然后我大爸<span class="password-protected">反正叫出来是这么叫的，我也不知道普通话是什么</span> 说了句不是买了吗，然后我干爹摸了摸口袋才想起来了QWQ</p>
+<h2 id="心里委屈后干爹又给了我500块钱和安慰我"><a href="#心里委屈后干爹又给了我500块钱和安慰我" class="headerlink" title="心里委屈后干爹又给了我500块钱和安慰我~"></a>心里委屈后干爹又给了我500块钱和安慰我~</h2><p>这无疑是最快乐的啦<del>那感觉爽啊！当时我好像干了什么来着，然后干爹给我骂了一顿还是什么，好像是我在那玩手机，然后干爹说我不听他说话什么的，然后我就很懵逼了，他们聊他们聊的好好的关我什么事啊？我根本就没听进去他们聊的，甚至不知道有什么跟我有关的，然后我在那看着手机聊着天，干爹给我来了句你很不安逸干爹还是什么的，然后我说没有啊，反正心里一肚子憋屈，随后我爸叫我出去洗杯子之类的，然后进来后，干爹就直接去掏钱包了，然后递出来了票子，全是毛爷爷，我直接就憋不住的眼睛袅袅了~~呜呜呜</del>算了这段不要~~然后干爹又说了一堆安慰我的话，像<font color=Aqua>干爹又没打你又没骂你</font>然后又说了一堆大道理，当然能不能听进去又是我的问题了，我希望是能好好听进去然后运用在生活中吧。</p>
+<h1 id="个人感受"><a href="#个人感受" class="headerlink" title="个人感受"></a>个人感受</h1><p>我能说什么呢？爱你，干爹！今年过年干爹要回来！没记错干爹说的就是退休了，真好啊<del>就是不知道是在老家多一点还是上海的时间多一点，就这样吧！再次强调<strong>爱你，干爹！</strong><br>当然也有<strong>干妈</strong>但是干妈和我几乎没啥交流QWQ不重要，就这样结束吧</del>拜拜~</p>
+</div>]]></content>
+      <categories>
+        <category>杂记</category>
+        <category>小记</category>
+      </categories>
+      <tags>
+        <tag>杂记</tag>
+        <tag>小记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>博客友链快速申请教程</title>
+    <url>/posts/35829/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><p>搬运于<div class="cf-article" style="display: block; padding: 16px; background: var(--card-background, #ffffff); border: 1px solid var(--border-color, #e0e0e0); border-radius: 8px; margin: 10px 0; transition: all 0.3s ease;">
+            <a href="https://www.fomal.cc/favicon.ico" style="display: flex; align-items: flex-start; text-decoration: none; color: var(--text-primary, #333333);">
+              <img src="博客魔改教程总结（三）" alt="https://www.fomal.cc/posts/2d7ac914.html" style="width: 60px; height: 60px; border-radius: 6px; margin-right: 14px; object-fit: cover; flex-shrink: 0;" />
+              <div style="flex: 1;">
+                <h3 class="cf-article-title" style="margin: 0 0 6px 0; font-size: 16px; font-weight: 600; color: var(--text-primary, #333333); line-height: 1.4;">https://www.fomal.cc/posts/2d7ac914.html</h3>
+                <p style="margin: 0; font-size: 13px; color: var(--text-secondary, #666666); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">魔改教程</p>
+              </div>
+            </a>
+          </div><br>新建文件[BlogRoot]\source\js\kslink.js，并写入如下代码：</p>
+<figure class="highlight js"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> leonus = &#123;</span><br><span class="line">    <span class="attr">linkCom</span>: <span class="function"><span class="params">e</span> =&gt;</span> &#123;</span><br><span class="line">        <span class="keyword">var</span> t = <span class="variable language_">document</span>.<span class="title function_">querySelector</span>(<span class="string">&quot;.el-textarea__inner&quot;</span>);</span><br><span class="line">        <span class="string">&quot;bf&quot;</span> == e ? (t.<span class="property">value</span> = <span class="string">&quot;```yml\n&quot;</span>, t.<span class="property">value</span> += <span class="string">&quot;- name: \n  link: \n  avatar: \n  descr: \n  siteshot: &quot;</span>, t.<span class="property">value</span> += <span class="string">&quot;\n```&quot;</span>, t.<span class="title function_">setSelectionRange</span>(<span class="number">15</span>, <span class="number">15</span>)) : (t.<span class="property">value</span> = <span class="string">&quot;站点名称：\n站点地址：\n头像链接：\n站点描述：\n站点截图：&quot;</span>, t.<span class="title function_">setSelectionRange</span>(<span class="number">5</span>, <span class="number">5</span>)), t.<span class="title function_">focus</span>()</span><br><span class="line">    &#125;,</span><br><span class="line">    <span class="attr">owoBig</span>: <span class="function">() =&gt;</span> &#123;</span><br><span class="line">        <span class="keyword">if</span> (!<span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;post-comment&quot;</span>) || <span class="variable language_">document</span>.<span class="property">body</span>.<span class="property">clientWidth</span> &lt; <span class="number">768</span>) <span class="keyword">return</span>;</span><br><span class="line">        <span class="keyword">let</span> e = <span class="number">1</span>,</span><br><span class="line">            t = <span class="string">&quot;&quot;</span>,</span><br><span class="line">            o = <span class="variable language_">document</span>.<span class="title function_">createElement</span>(<span class="string">&quot;div&quot;</span>),</span><br><span class="line">            n = <span class="variable language_">document</span>.<span class="title function_">querySelector</span>(<span class="string">&quot;body&quot;</span>);</span><br><span class="line">        o.<span class="property">id</span> = <span class="string">&quot;owo-big&quot;</span>, n.<span class="title function_">appendChild</span>(o), <span class="keyword">new</span> <span class="title class_">MutationObserver</span>((<span class="function"><span class="params">l</span> =&gt;</span> &#123;</span><br><span class="line">            <span class="keyword">for</span> (<span class="keyword">let</span> a = <span class="number">0</span>; a &lt; l.<span class="property">length</span>; a++) &#123;</span><br><span class="line">                <span class="keyword">let</span> i = l[a].<span class="property">addedNodes</span>,</span><br><span class="line">                    s = <span class="string">&quot;&quot;</span>;</span><br><span class="line">                <span class="keyword">if</span> (<span class="number">2</span> == i.<span class="property">length</span> &amp;&amp; <span class="string">&quot;OwO-body&quot;</span> == i[<span class="number">1</span>].<span class="property">className</span>) s = i[<span class="number">1</span>];</span><br><span class="line">                <span class="keyword">else</span> &#123;</span><br><span class="line">                    <span class="keyword">if</span> (<span class="number">1</span> != i.<span class="property">length</span> || <span class="string">&quot;tk-comment&quot;</span> != i[<span class="number">0</span>].<span class="property">className</span>) <span class="keyword">continue</span>;</span><br><span class="line">                    s = i[<span class="number">0</span>]</span><br><span class="line">                &#125;</span><br><span class="line">                s.<span class="property">onmouseover</span> = <span class="function"><span class="params">l</span> =&gt;</span> &#123;</span><br><span class="line">                    e &amp;&amp; (<span class="string">&quot;OwO-body&quot;</span> == s.<span class="property">className</span> &amp;&amp; <span class="string">&quot;IMG&quot;</span> == l.<span class="property">target</span>.<span class="property">tagName</span> || <span class="string">&quot;tk-owo-emotion&quot;</span> == l.<span class="property">target</span>.<span class="property">className</span>) &amp;&amp; (e = <span class="number">0</span>, t = <span class="built_in">setTimeout</span>((<span class="function">() =&gt;</span> &#123;</span><br><span class="line">                        <span class="keyword">let</span> e = <span class="number">3</span> * l.<span class="property">path</span>[<span class="number">0</span>].<span class="property">clientHeight</span>,</span><br><span class="line">                            t = <span class="number">3</span> * l.<span class="property">path</span>[<span class="number">0</span>].<span class="property">clientWidth</span>,</span><br><span class="line">                            a = l.<span class="property">x</span> - l.<span class="property">offsetX</span> - (t - l.<span class="property">path</span>[<span class="number">0</span>].<span class="property">clientWidth</span>) / <span class="number">2</span>,</span><br><span class="line">                            i = l.<span class="property">y</span> - l.<span class="property">offsetY</span>;</span><br><span class="line">                        a + t &gt; n.<span class="property">clientWidth</span> &amp;&amp; (a -= a + t - n.<span class="property">clientWidth</span> + <span class="number">10</span>), a &lt; <span class="number">0</span> &amp;&amp; (a = <span class="number">10</span>), o.<span class="property">style</span>.<span class="property">cssText</span> = <span class="string">`display:flex; height:<span class="subst">$&#123;e&#125;</span>px; width:<span class="subst">$&#123;t&#125;</span>px; left:<span class="subst">$&#123;a&#125;</span>px; top:<span class="subst">$&#123;i&#125;</span>px;`</span>, o.<span class="property">innerHTML</span> = <span class="string">`&lt;img src=&quot;<span class="subst">$&#123;l.target.src&#125;</span>&quot;&gt;`</span></span><br><span class="line">                    &#125;), <span class="number">300</span>))</span><br><span class="line">                &#125;, s.<span class="property">onmouseout</span> = <span class="function">() =&gt;</span> &#123;</span><br><span class="line">                    o.<span class="property">style</span>.<span class="property">display</span> = <span class="string">&quot;none&quot;</span>, e = <span class="number">1</span>, <span class="built_in">clearTimeout</span>(t)</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;)).<span class="title function_">observe</span>(<span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;post-comment&quot;</span>), &#123;</span><br><span class="line">            <span class="attr">subtree</span>: !<span class="number">0</span>,</span><br><span class="line">            <span class="attr">childList</span>: !<span class="number">0</span></span><br><span class="line">        &#125;)</span><br><span class="line">    &#125;,</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<p>新建文件[BlogRoot]\source\css\kslink.css，并写入如下代码，颜色可以换成你自己喜欢的：</p>
+<figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="comment">/* 添加友链按钮 */</span></span><br><span class="line"><span class="comment">/* 快速填写格式 */</span></span><br><span class="line"><span class="selector-class">.addBtn</span> &#123;</span><br><span class="line">    <span class="attribute">display</span>: flex;</span><br><span class="line">    <span class="attribute">justify-content</span>: center;</span><br><span class="line">    <span class="attribute">flex-wrap</span>: wrap;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.addBtn</span> <span class="selector-tag">button</span> &#123;</span><br><span class="line">    <span class="attribute">transition</span>: .<span class="number">2s</span>;</span><br><span class="line">    <span class="attribute">display</span>: flex;</span><br><span class="line">    <span class="attribute">margin</span>: <span class="number">5px</span> auto;</span><br><span class="line">    <span class="attribute">color</span>: <span class="built_in">var</span>(--global-bg);</span><br><span class="line">    <span class="attribute">padding</span>: <span class="number">15px</span>;</span><br><span class="line">    <span class="attribute">border-radius</span>: <span class="number">40px</span>;</span><br><span class="line">    <span class="attribute">background</span>: <span class="built_in">var</span>(--search-result-title);</span><br><span class="line">    <span class="attribute">align-items</span>: center;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-tag">button</span> &#123;</span><br><span class="line">    <span class="attribute">padding</span>: <span class="number">0</span>;</span><br><span class="line">    <span class="attribute">outline</span>: <span class="number">0</span>;</span><br><span class="line">    <span class="attribute">border</span>: none;</span><br><span class="line">    <span class="attribute">background</span>: <span class="number">0</span> <span class="number">0</span>;</span><br><span class="line">    <span class="attribute">cursor</span>: pointer;</span><br><span class="line">    <span class="attribute">touch-action</span>: manipulation;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.fa-solid</span>, <span class="selector-class">.fas</span> &#123;</span><br><span class="line">    <span class="attribute">font-family</span>: <span class="string">&quot;Font Awesome 6 Free&quot;</span>;</span><br><span class="line">    <span class="attribute">font-weight</span>: <span class="number">900</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.addBtn</span> <span class="selector-tag">i</span> &#123;</span><br><span class="line">    <span class="attribute">font-size</span>: <span class="number">1.3rem</span>;</span><br><span class="line">    <span class="attribute">margin-right</span>: <span class="number">10px</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="selector-class">.addBtn</span> <span class="selector-tag">button</span><span class="selector-pseudo">:hover</span> &#123;</span><br><span class="line">    <span class="attribute">background</span>: <span class="built_in">var</span>(--theme-color);</span><br><span class="line">    <span class="attribute">color</span>: <span class="number">#fff</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>为了节省DOM规模，仅在你的友链页面(例如[BlogRoot]\source\link\index.md)对应的md文件最后，引入以上两个文件以及定义按钮元素：</p>
+<figure class="highlight md"><table><tr><td class="code"><pre><span class="line"><span class="language-xml"><span class="tag">&lt;<span class="name">div</span> <span class="attr">class</span>=<span class="string">&quot;addBtn&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;<span class="name">button</span> <span class="attr">onclick</span>=<span class="string">&quot;leonus.linkCom()&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;<span class="name">i</span> <span class="attr">class</span>=<span class="string">&quot;fa-solid fa-circle-plus&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;/<span class="name">i</span>&gt;</span></span>快速申请 (默认样式)<span class="language-xml"><span class="tag">&lt;/<span class="name">button</span>&gt;</span></span> <span class="language-xml"><span class="tag">&lt;<span class="name">button</span> <span class="attr">onclick</span>=<span class="string">&quot;leonus.linkCom(<span class="symbol">&amp;quot;</span>bf<span class="symbol">&amp;quot;</span>)&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;<span class="name">i</span> <span class="attr">class</span>=<span class="string">&quot;fa-solid fa-circle-plus&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;/<span class="name">i</span>&gt;</span></span>快速申请 (Butterfly)<span class="language-xml"><span class="tag">&lt;/<span class="name">button</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;/<span class="name">div</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;<span class="name">link</span> <span class="attr">rel</span>=<span class="string">&quot;stylesheet&quot;</span> <span class="attr">href</span>=<span class="string">&quot;/css/kslink.css&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;<span class="name">script</span> <span class="attr">src</span>=<span class="string">&quot;/js/kslink.js&quot;</span>&gt;</span></span><span class="language-xml"><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span></span><br></pre></td></tr></table></figure>
+<p>最后hexo三件套</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo cl &amp;&amp; hexo g &amp;&amp; hexo s</span><br></pre></td></tr></table></figure></div>]]></content>
+      <categories>
+        <category>教程</category>
+        <category>魔改</category>
+      </categories>
+      <tags>
+        <tag>教程</tag>
+        <tag>魔改</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>忍让的忍让最终会变成什么</title>
     <url>/posts/8056/</url>
     <content><![CDATA[<div id="postchat_postcontent"><p><font color=red>声明：本文一堆堆都是不好带仇恨的，看不了或者不喜欢看的就可以退了</font></p>
@@ -1115,29 +1115,6 @@
         <tag>大事</tag>
         <tag>纪念</tag>
         <tag>杂记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>想静心，却与自己为敌</title>
-    <url>/posts/31308/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>嗯……如题，题目找的AI，实在想不出来啥好，这篇文章可能很偏激吧，这种情况其实已经很久了，只不过压抑的越久，爆发的就越强烈罢了。</p>
-<h1 id="心理状况"><a href="#心理状况" class="headerlink" title="心理状况"></a>心理状况</h1><p>目前的心理状况比起以前来说，我觉得是差不多了，但是呢，还是稍稍有点区别吧，最近脑海里的各种想法也越来越多了，很多，很杂，我的<strong>幻想</strong>能力也越来越强了，各种不好的东西在我脑海里闪过，然后 一 一 变成我脑海中所期待那件事情的结果，事情大多都是过去的，也有对未来的幻想，虽然已经严重影响到我自己的正常生活了，但是不可否定的是，这让我的时间会过的快得多，有时候吧，明明什么也没干，脑子里就开始幻想一些场景了，有时候被外界拉回来了一会儿，但不久又陷了进去，反反复复，想的无非是未来和以前发生的事情，发生过的事情希望往自己期望的方向发展，如果当初我是这么干的，或者以后的事情我会怎么做，我的脑袋里会有一个场景，瞬间就冒了出来，而且持续时间会很久，甚至当我自己意识到我自己在想，幻想，我也无法将自己拉回来，这种情况我可以称为是我的<strong>日常</strong>，我似乎已经习惯了，感觉是抑郁和焦虑的情况加重了，感觉没有人会在乎你，别人的一句话会想一整天，或者是断断续续的想起来，很难说，也不好说，我想控制，但是我没有办法，这种情况似乎已经控制了我自己，我希望我不再这么下去了，但是呢，我突然也觉得挺好的，也挺矛盾，我已经被这种问题困扰了，我的绝大部分时间都处于我的幻想之中，一想就能够持续半个小时以上，我想摆脱，但是这似乎是我自带的，当我除去之后自己似乎就会死亡<span class="password-protected">好中二啊，中二点其实也挺好，多点天真也挺好</span>。</p>
-<h2 id="自残"><a href="#自残" class="headerlink" title="自残"></a>自残</h2><p>嗯……这种情况其实从很久以前就开始了，我不知道为什么，刚开始的自残行为呢，也就是拿个圆规或者订书钉，在手臂上划来划去，划好几个血痕，或者是一道很长很长的口子，反正觉得舒服了，就感觉舒服，我也说不清为什么，貌似疼痛才能让我脑子清醒过来。</p>
-<p>那么这种事情其实不得不提到初三的时候了，脑子一抽让一个胆子大的同学拿针在我身上弄纯手工纹身，就是拿针蘸笔芯的墨水，直接一针一针扎进手腕上面，然后拿手表盖住，这其实就没什么了，主要问题就是我不想要了，这种时候我的自己消除纹身的计划就开始了<span class="password-protected">失败了，现在也没有搞了，就这么留在手上了</span>刚开始，我是拿订书钉在手上刮出痕，因为我自己干过，看见手上之前那一块的变白了，变成白的一条痕，刚开始就以为这样可以让纹身的地方变成白色，就没有了，但是呢，其实是还有，在拿订书钉扎进皮肤里，再从另一端挑出来之后，发现除了把肉戳出血了屁用没有，在后面呢，就开始上狠货了，指甲刀，拿指甲刀剪肉，刚开始很高兴，为什么，因为我发现剪成那个血肉模糊，纹身就没有了，但是用力一捏，色素又从伤口处冒出来了，就又一直剪，发现后面还是不行。</p>
-<p>再到后面吧，就开始真真正正的狠货了，动刀子了，拿碘伏消毒完之后，直接割了，割了一块肉下来，那个出血量是我这辈子都没想到过的，一直在流，流到第二天都还在流，如何形容呢，就是说，我把创口贴贴上之后，拿纸缠了几十圈，上床睡了，第二天血给纸浸透了，而且还在流，过了几天呢，没有流了，止住了，开始化脓，就暂时没搞了。</p>
-<p>当然，只是暂时，后面呢，一节数学自习课，我一点都写不来，就找旁边同学了，因为旁边同学有那种美工刀，我直接拿来，毒也没消，直接就割起来了，后面就开始流血了，下课后去厕所发现有同学抽烟，我直接让他拿烟头按上去止血了，我承认，确实有效，直接止住了,也确实有用。</p>
-<p>到最近呢，我其实没想过我还会有自残的行为，从正常的角度来看，确实是自残，但是我感觉其实还好，星期一发生了一点事情，导致心情很不好，开始想看过的不好的影片里面的内容，再加上之前自身发生的不好的，或者是惹自己不高兴，但是没处发泄，就陷入了我自己的幻想世界，在那里得到我满意的结局后，又因为自己的事情，拿着自己测血糖的采血笔，五档拉满了，整个手的手指都扎完了，一个手扎了至少15下，我就看着血流，没消毒也没拿纸擦，流了一会再擦的，这些事情我也不是很想说，但是发出来说不定也是我的情绪的一个宣泄口，但是看文章的人是否会受影响，这个我也不知道了，观看到不适的地方自己关了就好了，我的博客也不是流量很多，都没人看。</p>
-<h2 id="幻想"><a href="#幻想" class="headerlink" title="幻想"></a>幻想</h2><p>这种事情在我身上，真真正正就是日常了，基本上除了住院的时候我稍微好了一点点，其他时间，都差不多，到差不差，天天都有，一天好多次，十次二十次都有过，占据了我的大部分时间，我也没有办法避免，这种东西其实应该就是心理问题，但是也没有人关心啦，父母呢，也就认为是想得多，我也不想跟父母沟通，我也感觉就是自己的问题，也确实是想得多，想的过于多了，我希望我可以解决这个问题，至少是尽量一天少点，但是做不到，很难很难，我不知道该怎么办，好像我就应该这样，幻想的内容就是打打杀杀，要么就是回学校跟学弟学妹们讲些不该讲的，然后就是对以前不希望的结局进行重构，让他们的行为成为我想要的，我希望的，我向往的，或者是我的行为让我感到了放松，又或者把惹得我不舒服的人打了个半死不活，我自己的心理问题呢，也是越来越严重了，但是还好，我只能说都还好，都是我的日常罢了，习惯了，我甚至在发现了我幻想了，代入那个场景开始自言自语，有些肢体动作，走来走去之后，我还是不愿意把自己拉回来，除非来人了，不然我依旧选择继续我的幻想，每一次持续半个小时左右吧，甚至可以到一个小时，不得不说这其实是我打发时间的一个好方式，幻想这种东西，我也说不明白，真要单开文章我感觉可以到万字，但是也可能没有，但是我每天的幻想依旧，很困扰，但是无法解决。</p>
-<h1 id="end"><a href="#end" class="headerlink" title="end"></a>end</h1><p>我就想写这两点吧，也都大差不差了，想说些什么到嘴边又说不出来，想写什么隔一会又忘了，最近的情况我只能说越来越差，自己憋在心里，然后谁也不说，唯一有的想说的，也被我自己堵死了，自作孽不可活吧，我也不想说很多，还是希望看到这里的各位朋友能够不受生活和心理问题的困扰，自己好好的就行。</p>
-</div>]]></content>
-      <categories>
-        <category>杂记</category>
-        <category>小记</category>
-      </categories>
-      <tags>
-        <tag>杂记</tag>
-        <tag>小记</tag>
-        <tag>心理状态</tag>
       </tags>
   </entry>
   <entry>
@@ -1167,6 +1144,29 @@
       </tags>
   </entry>
   <entry>
+    <title>想静心，却与自己为敌</title>
+    <url>/posts/31308/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>嗯……如题，题目找的AI，实在想不出来啥好，这篇文章可能很偏激吧，这种情况其实已经很久了，只不过压抑的越久，爆发的就越强烈罢了。</p>
+<h1 id="心理状况"><a href="#心理状况" class="headerlink" title="心理状况"></a>心理状况</h1><p>目前的心理状况比起以前来说，我觉得是差不多了，但是呢，还是稍稍有点区别吧，最近脑海里的各种想法也越来越多了，很多，很杂，我的<strong>幻想</strong>能力也越来越强了，各种不好的东西在我脑海里闪过，然后 一 一 变成我脑海中所期待那件事情的结果，事情大多都是过去的，也有对未来的幻想，虽然已经严重影响到我自己的正常生活了，但是不可否定的是，这让我的时间会过的快得多，有时候吧，明明什么也没干，脑子里就开始幻想一些场景了，有时候被外界拉回来了一会儿，但不久又陷了进去，反反复复，想的无非是未来和以前发生的事情，发生过的事情希望往自己期望的方向发展，如果当初我是这么干的，或者以后的事情我会怎么做，我的脑袋里会有一个场景，瞬间就冒了出来，而且持续时间会很久，甚至当我自己意识到我自己在想，幻想，我也无法将自己拉回来，这种情况我可以称为是我的<strong>日常</strong>，我似乎已经习惯了，感觉是抑郁和焦虑的情况加重了，感觉没有人会在乎你，别人的一句话会想一整天，或者是断断续续的想起来，很难说，也不好说，我想控制，但是我没有办法，这种情况似乎已经控制了我自己，我希望我不再这么下去了，但是呢，我突然也觉得挺好的，也挺矛盾，我已经被这种问题困扰了，我的绝大部分时间都处于我的幻想之中，一想就能够持续半个小时以上，我想摆脱，但是这似乎是我自带的，当我除去之后自己似乎就会死亡<span class="password-protected">好中二啊，中二点其实也挺好，多点天真也挺好</span>。</p>
+<h2 id="自残"><a href="#自残" class="headerlink" title="自残"></a>自残</h2><p>嗯……这种情况其实从很久以前就开始了，我不知道为什么，刚开始的自残行为呢，也就是拿个圆规或者订书钉，在手臂上划来划去，划好几个血痕，或者是一道很长很长的口子，反正觉得舒服了，就感觉舒服，我也说不清为什么，貌似疼痛才能让我脑子清醒过来。</p>
+<p>那么这种事情其实不得不提到初三的时候了，脑子一抽让一个胆子大的同学拿针在我身上弄纯手工纹身，就是拿针蘸笔芯的墨水，直接一针一针扎进手腕上面，然后拿手表盖住，这其实就没什么了，主要问题就是我不想要了，这种时候我的自己消除纹身的计划就开始了<span class="password-protected">失败了，现在也没有搞了，就这么留在手上了</span>刚开始，我是拿订书钉在手上刮出痕，因为我自己干过，看见手上之前那一块的变白了，变成白的一条痕，刚开始就以为这样可以让纹身的地方变成白色，就没有了，但是呢，其实是还有，在拿订书钉扎进皮肤里，再从另一端挑出来之后，发现除了把肉戳出血了屁用没有，在后面呢，就开始上狠货了，指甲刀，拿指甲刀剪肉，刚开始很高兴，为什么，因为我发现剪成那个血肉模糊，纹身就没有了，但是用力一捏，色素又从伤口处冒出来了，就又一直剪，发现后面还是不行。</p>
+<p>再到后面吧，就开始真真正正的狠货了，动刀子了，拿碘伏消毒完之后，直接割了，割了一块肉下来，那个出血量是我这辈子都没想到过的，一直在流，流到第二天都还在流，如何形容呢，就是说，我把创口贴贴上之后，拿纸缠了几十圈，上床睡了，第二天血给纸浸透了，而且还在流，过了几天呢，没有流了，止住了，开始化脓，就暂时没搞了。</p>
+<p>当然，只是暂时，后面呢，一节数学自习课，我一点都写不来，就找旁边同学了，因为旁边同学有那种美工刀，我直接拿来，毒也没消，直接就割起来了，后面就开始流血了，下课后去厕所发现有同学抽烟，我直接让他拿烟头按上去止血了，我承认，确实有效，直接止住了,也确实有用。</p>
+<p>到最近呢，我其实没想过我还会有自残的行为，从正常的角度来看，确实是自残，但是我感觉其实还好，星期一发生了一点事情，导致心情很不好，开始想看过的不好的影片里面的内容，再加上之前自身发生的不好的，或者是惹自己不高兴，但是没处发泄，就陷入了我自己的幻想世界，在那里得到我满意的结局后，又因为自己的事情，拿着自己测血糖的采血笔，五档拉满了，整个手的手指都扎完了，一个手扎了至少15下，我就看着血流，没消毒也没拿纸擦，流了一会再擦的，这些事情我也不是很想说，但是发出来说不定也是我的情绪的一个宣泄口，但是看文章的人是否会受影响，这个我也不知道了，观看到不适的地方自己关了就好了，我的博客也不是流量很多，都没人看。</p>
+<h2 id="幻想"><a href="#幻想" class="headerlink" title="幻想"></a>幻想</h2><p>这种事情在我身上，真真正正就是日常了，基本上除了住院的时候我稍微好了一点点，其他时间，都差不多，到差不差，天天都有，一天好多次，十次二十次都有过，占据了我的大部分时间，我也没有办法避免，这种东西其实应该就是心理问题，但是也没有人关心啦，父母呢，也就认为是想得多，我也不想跟父母沟通，我也感觉就是自己的问题，也确实是想得多，想的过于多了，我希望我可以解决这个问题，至少是尽量一天少点，但是做不到，很难很难，我不知道该怎么办，好像我就应该这样，幻想的内容就是打打杀杀，要么就是回学校跟学弟学妹们讲些不该讲的，然后就是对以前不希望的结局进行重构，让他们的行为成为我想要的，我希望的，我向往的，或者是我的行为让我感到了放松，又或者把惹得我不舒服的人打了个半死不活，我自己的心理问题呢，也是越来越严重了，但是还好，我只能说都还好，都是我的日常罢了，习惯了，我甚至在发现了我幻想了，代入那个场景开始自言自语，有些肢体动作，走来走去之后，我还是不愿意把自己拉回来，除非来人了，不然我依旧选择继续我的幻想，每一次持续半个小时左右吧，甚至可以到一个小时，不得不说这其实是我打发时间的一个好方式，幻想这种东西，我也说不明白，真要单开文章我感觉可以到万字，但是也可能没有，但是我每天的幻想依旧，很困扰，但是无法解决。</p>
+<h1 id="end"><a href="#end" class="headerlink" title="end"></a>end</h1><p>我就想写这两点吧，也都大差不差了，想说些什么到嘴边又说不出来，想写什么隔一会又忘了，最近的情况我只能说越来越差，自己憋在心里，然后谁也不说，唯一有的想说的，也被我自己堵死了，自作孽不可活吧，我也不想说很多，还是希望看到这里的各位朋友能够不受生活和心理问题的困扰，自己好好的就行。</p>
+</div>]]></content>
+      <categories>
+        <category>杂记</category>
+        <category>小记</category>
+      </categories>
+      <tags>
+        <tag>杂记</tag>
+        <tag>小记</tag>
+        <tag>心理状态</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>我原本以为我不会再哭泣</title>
     <url>/posts/45674/</url>
     <content><![CDATA[<div id="postchat_postcontent"><h1 id="这是一个悲痛的事情"><a href="#这是一个悲痛的事情" class="headerlink" title="这是一个悲痛的事情"></a>这是一个悲痛的事情</h1><p>就在2024的8.14日1点38分，还是37，刘婆婆走了。我四点钟左右被鞭炮声吵醒，一阵敲锣打鼓，我就知道发生了什么，因为就在那天的前一天，我妈接到了个电话，说刘婆婆不行了，但是我从来没想到过会来的这么快，刘婆婆已经91岁了，已经是长寿了，我当初在她九十岁的时候还发了个动态说一定会活到100岁的，看来，我的话也不是很有效。</p>
@@ -1191,37 +1191,19 @@
       </tags>
   </entry>
   <entry>
-    <title>文理星空下·我的中考三日谈</title>
-    <url>/posts/25708/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>这周三（ 6.11 ）下午去了文理附中准备参加中考，星期四到星期六（ 6.12 - 6.14 ）为中考时间，就来浅浅的谈一下这次的经历吧QWQ</p>
-<h1 id="周三下午出发！"><a href="#周三下午出发！" class="headerlink" title="周三下午出发！"></a>周三下午出发！</h1><p>周三下午就出发了，周二的下午第四节课还把我们叫到了会议室专门开了一节课的会，给我们讲了详细的这 <strong>120块钱是如何收费的</strong> ，没错，还交了钱钱滴，一诊过了的就不用去不用交了。</p>
-<h2 id="收费标准"><a href="#收费标准" class="headerlink" title="收费标准"></a>收费标准</h2><p>记不怎么清楚了，吃饭好像是20块一天，他们按照30块钱的标准做的，然后是住宿费，空调费，什么杂七杂八车费15一趟的堆满了120块钱</p>
-<h2 id="正式出发"><a href="#正式出发" class="headerlink" title="正式出发"></a>正式出发</h2><p>下午两点，我们正式出发上车啦，其实我是想写一点中间发生的一些小插曲，但是写出来估计就成仇恨文了，所以我直接撇开这一段讲讲其它的，我们从学校到文理附中的时间是半个小时多一点吧，大概来看是这么久，中途呢，我最喜欢的就是云啦，不然怎么叫霞阴云之都呢。我跟一位女同学和我的好朋友雨雨酱在路上一直聊天，不是聊云就是聊些7788的，记不住了，真感觉我记忆力有点差怎么个事……</p>
-<h2 id="熟悉环境"><a href="#熟悉环境" class="headerlink" title="熟悉环境"></a>熟悉环境</h2><h3 id="熟悉宿舍"><a href="#熟悉宿舍" class="headerlink" title="熟悉宿舍"></a>熟悉宿舍</h3><p>到了文理附中后，我们先跟本校的老师去了宿舍，这个宿舍不能说大，也不能说小吧，他们另一边的寝室翻出来前辈给的一包纸，上面写着一张纸条 <strong>这包纸送给你们了，不要乱动东西，祝你们中考顺利，不要考文理！</strong> ，虽然很怀疑是认真的吗？文理的学长写出了这样的话……我们发现，文理附中居然还有空调！</p>
-<h3 id="大操场集合"><a href="#大操场集合" class="headerlink" title="大操场集合"></a>大操场集合</h3><p>我们在宿舍休息和整理了一下东西，然后过了一会就去大操场集合了，大操场人是真多，遇到了很久没见同学，我们在那边走边聊一堆堆话，他倒是挺怕静电，他还跟别人发生了冲突，虽然他人性格就这样，集合后老师说了一些事情后就去熟悉教室了</p>
-<h3 id="熟悉教室"><a href="#熟悉教室" class="headerlink" title="熟悉教室"></a>熟悉教室</h3><p>告诉我们教室在哪，虽然教室就在宿舍出来那里，但是我们前面几次还是绕弯绕了一大截才到的教室，后面才发现了这个捷径……到了教室后呢，我们简单熟悉了一下就去吃饭了。</p>
-<h2 id="饮食"><a href="#饮食" class="headerlink" title="饮食"></a>饮食</h2><p>这里的饮食呢，就直接一次性讲完吧，周三下午吃的贼好了，真的就非常好，什么烧白啊之类的，比学校吃的要好反正QWQ，接下来三天就差不多了，也就不详细写了，更多的呢，应该是记不住了QWQ，到了第二天，我朋友告诉我叫我一起去吃面，我说哪儿有面，他说有，于是我们一大早就起来到食堂去问阿姨哪里有面，就在食堂对面，我们也是顺利拿到了，阿姨<strong>笑着</strong>让我们刷卡，我们说我们是外校的，阿姨也就笑着让我们拿走了，发现阿姨还是挺好的，第二天和第三天我们就开始吃面了，虽然只吃了两天，面确实好吃，居然还有牛肉面，但是没吃到，本校的学生居然10块钱一碗，对于我们学校5块钱一碗的，我觉得还是太超前了，总之呢，还是好吃！</p>
-<h2 id="物价"><a href="#物价" class="headerlink" title="物价"></a>物价</h2><p>我勒个物价啊，超前，一瓶白水1.6，570ml的白水卖到了惊人的3块，我反正是不敢想象，我第一天来的时候买了个面包，一盒很小的酸奶，我勒个10块钱，这也就导致我直接不敢买东西了，我是后面几天都没去小卖部，再加上之前一碗面10块钱，反正就对我来说挺贵的。</p>
-<h1 id="考试"><a href="#考试" class="headerlink" title="考试"></a>考试</h1><p>那么说了这么多，也该说说考试情况了，这里就直接挂图片了，因为懒得一个一个字的打<br><img src="https://jsd.20097747.xyz/gh/dreamerhe114514/picx-images-hosting@master/1a291a8ab60a80dd661e15fbe4f3352.sz7fbvl3k.webp" alt="考试安排"><br>就简单说说吧，就真的挺简单的</p>
-<h2 id="语文"><a href="#语文" class="headerlink" title="语文"></a>语文</h2><p>感觉还好，就默写最后一空有点疑问，但是似乎很多同学也写得这那句话，作文呢，我的题目是 <strong>《拥抱属于我们自己的天空》</strong> ，然后把老师给我写的那句： <strong>每一朵花都有自己的花期，我期待你的花期到来</strong> 用进去了，就大概写了个充满花的天空，花都迎来了自己的花期和青春结合了一波。</p>
-<h2 id="数学"><a href="#数学" class="headerlink" title="数学"></a>数学</h2><p>数学这回草稿纸打满了，平常应用题第二问做不出来的也做出来了，反正能考上60是没问题的，不想补考哇！！！！！！！！！！</p>
-<h2 id="英语"><a href="#英语" class="headerlink" title="英语"></a>英语</h2><p>我原本以为这回的英语可以玩个三四十分钟，结果呢，十多分钟，那听力填空给我难住了，有个什么人，他说了句who doesn’t like，结果它前面的提问是反着来的，我也不知道填啥，填了个good，但是前面是an，我直接没看到，白白扣了两分，应该会扣4分这一大道题，还有一个不清楚，短文阅读理解填空的话，感觉还行，就是不知道我概括的怎么样。</p>
-<h2 id="物理和化学"><a href="#物理和化学" class="headerlink" title="物理和化学"></a>物理和化学</h2><p>俩都不好，物理考之前死磕了一下公式，结果发现用的地方貌似很少，估计还是个不及格，化学也到差不差，反正尽力了，无所谓啦！</p>
-<h2 id="政治历史"><a href="#政治历史" class="headerlink" title="政治历史"></a>政治历史</h2><p>我以为他还是4点半考完，我看了看3点40多还差三道题，我还想着没啥，然后来个 <strong>距离考试结束还有十分钟，请注意掌握时间</strong> ，直接给我整蒙了，在那疯狂写，好在还是写完了，这回的历史不得不说有点难度。</p>
-<h1 id="趣事"><a href="#趣事" class="headerlink" title="趣事"></a>趣事</h1><h2 id="这里的人"><a href="#这里的人" class="headerlink" title="这里的人"></a>这里的人</h2><p>文理附中的人都好壮啊，我还遇到了我的小学同学，他也很壮啊，他学习和体育都很好！羡慕了，排队打面的时候也遇到一个，都很壮。</p>
-<h2 id="打鼾的同学"><a href="#打鼾的同学" class="headerlink" title="打鼾的同学"></a>打鼾的同学</h2><p>我们这寝室里有个平时上课很困倦的同学，他困的时候入睡速度极快，要不了两分钟就开始打鼾了，我们刚躺下没多久，他就开始打鼾，我们就开始笑，他就醒了，没笑了，睡了，又开始打鼾了，但是我们相处还是挺愉快的！</p>
-<h2 id="惊人物价"><a href="#惊人物价" class="headerlink" title="惊人物价"></a>惊人物价</h2><p>9块钱一瓶可能还没有300ml的酸奶，给我们都看蒙了，当然也没有人去买啦！</p>
-<h2 id="提前交卷的人"><a href="#提前交卷的人" class="headerlink" title="提前交卷的人"></a>提前交卷的人</h2><p>我们这考试有个同学回回都提前交卷，不知道是做的快和对还是想赶紧走，但是她不是那种三十分钟后能走就走的那种，她貌似是是答完了再走的。</p>
-<h1 id="结尾"><a href="#结尾" class="headerlink" title="结尾"></a>结尾</h1><p>没有啦，初中生活也结束啦，我也毕业啦，希望能考上理想的高中吧！祝各位考生也可以金榜题名！</p>
+    <title>新年快乐</title>
+    <url>/posts/60343/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><h1 id="祝福"><a href="#祝福" class="headerlink" title="祝福"></a>祝福</h1><p>新年快乐！各位先生们，女士们，小朋友，大朋友，甚至是爷爷奶奶们，新年快乐！</p>
+<h1 id="正片"><a href="#正片" class="headerlink" title="正片"></a>正片</h1><p>又是一年来咯，新年快乐各位们，不知道收到多少红包了？我也没多少，新年，开心就好啦！</p>
+<p>其实吧，也没什么想说的，新年嘛，主要的就是开开心心，快快乐乐，咋样，各位想必都很很开心吧，我也一样啦！那就不写了，给自己放松放松，祝各位钱钱多多，顺顺利利，年年有余，嘻嘻，又水一篇，要快乐哦~</p>
 </div>]]></content>
       <categories>
-        <category>中考</category>
+        <category>大事</category>
         <category>纪念</category>
       </categories>
       <tags>
         <tag>大事</tag>
         <tag>纪念</tag>
-        <tag>中考</tag>
       </tags>
   </entry>
   <entry>
@@ -1280,22 +1262,6 @@
       <tags>
         <tag>杂记</tag>
         <tag>小记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>新年快乐</title>
-    <url>/posts/60343/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><h1 id="祝福"><a href="#祝福" class="headerlink" title="祝福"></a>祝福</h1><p>新年快乐！各位先生们，女士们，小朋友，大朋友，甚至是爷爷奶奶们，新年快乐！</p>
-<h1 id="正片"><a href="#正片" class="headerlink" title="正片"></a>正片</h1><p>又是一年来咯，新年快乐各位们，不知道收到多少红包了？我也没多少，新年，开心就好啦！</p>
-<p>其实吧，也没什么想说的，新年嘛，主要的就是开开心心，快快乐乐，咋样，各位想必都很很开心吧，我也一样啦！那就不写了，给自己放松放松，祝各位钱钱多多，顺顺利利，年年有余，嘻嘻，又水一篇，要快乐哦~</p>
-</div>]]></content>
-      <categories>
-        <category>大事</category>
-        <category>纪念</category>
-      </categories>
-      <tags>
-        <tag>大事</tag>
-        <tag>纪念</tag>
       </tags>
   </entry>
   <entry>
@@ -1444,6 +1410,40 @@
       </tags>
   </entry>
   <entry>
+    <title>文理星空下·我的中考三日谈</title>
+    <url>/posts/25708/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>这周三（ 6.11 ）下午去了文理附中准备参加中考，星期四到星期六（ 6.12 - 6.14 ）为中考时间，就来浅浅的谈一下这次的经历吧QWQ</p>
+<h1 id="周三下午出发！"><a href="#周三下午出发！" class="headerlink" title="周三下午出发！"></a>周三下午出发！</h1><p>周三下午就出发了，周二的下午第四节课还把我们叫到了会议室专门开了一节课的会，给我们讲了详细的这 <strong>120块钱是如何收费的</strong> ，没错，还交了钱钱滴，一诊过了的就不用去不用交了。</p>
+<h2 id="收费标准"><a href="#收费标准" class="headerlink" title="收费标准"></a>收费标准</h2><p>记不怎么清楚了，吃饭好像是20块一天，他们按照30块钱的标准做的，然后是住宿费，空调费，什么杂七杂八车费15一趟的堆满了120块钱</p>
+<h2 id="正式出发"><a href="#正式出发" class="headerlink" title="正式出发"></a>正式出发</h2><p>下午两点，我们正式出发上车啦，其实我是想写一点中间发生的一些小插曲，但是写出来估计就成仇恨文了，所以我直接撇开这一段讲讲其它的，我们从学校到文理附中的时间是半个小时多一点吧，大概来看是这么久，中途呢，我最喜欢的就是云啦，不然怎么叫霞阴云之都呢。我跟一位女同学和我的好朋友雨雨酱在路上一直聊天，不是聊云就是聊些7788的，记不住了，真感觉我记忆力有点差怎么个事……</p>
+<h2 id="熟悉环境"><a href="#熟悉环境" class="headerlink" title="熟悉环境"></a>熟悉环境</h2><h3 id="熟悉宿舍"><a href="#熟悉宿舍" class="headerlink" title="熟悉宿舍"></a>熟悉宿舍</h3><p>到了文理附中后，我们先跟本校的老师去了宿舍，这个宿舍不能说大，也不能说小吧，他们另一边的寝室翻出来前辈给的一包纸，上面写着一张纸条 <strong>这包纸送给你们了，不要乱动东西，祝你们中考顺利，不要考文理！</strong> ，虽然很怀疑是认真的吗？文理的学长写出了这样的话……我们发现，文理附中居然还有空调！</p>
+<h3 id="大操场集合"><a href="#大操场集合" class="headerlink" title="大操场集合"></a>大操场集合</h3><p>我们在宿舍休息和整理了一下东西，然后过了一会就去大操场集合了，大操场人是真多，遇到了很久没见同学，我们在那边走边聊一堆堆话，他倒是挺怕静电，他还跟别人发生了冲突，虽然他人性格就这样，集合后老师说了一些事情后就去熟悉教室了</p>
+<h3 id="熟悉教室"><a href="#熟悉教室" class="headerlink" title="熟悉教室"></a>熟悉教室</h3><p>告诉我们教室在哪，虽然教室就在宿舍出来那里，但是我们前面几次还是绕弯绕了一大截才到的教室，后面才发现了这个捷径……到了教室后呢，我们简单熟悉了一下就去吃饭了。</p>
+<h2 id="饮食"><a href="#饮食" class="headerlink" title="饮食"></a>饮食</h2><p>这里的饮食呢，就直接一次性讲完吧，周三下午吃的贼好了，真的就非常好，什么烧白啊之类的，比学校吃的要好反正QWQ，接下来三天就差不多了，也就不详细写了，更多的呢，应该是记不住了QWQ，到了第二天，我朋友告诉我叫我一起去吃面，我说哪儿有面，他说有，于是我们一大早就起来到食堂去问阿姨哪里有面，就在食堂对面，我们也是顺利拿到了，阿姨<strong>笑着</strong>让我们刷卡，我们说我们是外校的，阿姨也就笑着让我们拿走了，发现阿姨还是挺好的，第二天和第三天我们就开始吃面了，虽然只吃了两天，面确实好吃，居然还有牛肉面，但是没吃到，本校的学生居然10块钱一碗，对于我们学校5块钱一碗的，我觉得还是太超前了，总之呢，还是好吃！</p>
+<h2 id="物价"><a href="#物价" class="headerlink" title="物价"></a>物价</h2><p>我勒个物价啊，超前，一瓶白水1.6，570ml的白水卖到了惊人的3块，我反正是不敢想象，我第一天来的时候买了个面包，一盒很小的酸奶，我勒个10块钱，这也就导致我直接不敢买东西了，我是后面几天都没去小卖部，再加上之前一碗面10块钱，反正就对我来说挺贵的。</p>
+<h1 id="考试"><a href="#考试" class="headerlink" title="考试"></a>考试</h1><p>那么说了这么多，也该说说考试情况了，这里就直接挂图片了，因为懒得一个一个字的打<br><img src="https://jsd.20097747.xyz/gh/dreamerhe114514/picx-images-hosting@master/1a291a8ab60a80dd661e15fbe4f3352.sz7fbvl3k.webp" alt="考试安排"><br>就简单说说吧，就真的挺简单的</p>
+<h2 id="语文"><a href="#语文" class="headerlink" title="语文"></a>语文</h2><p>感觉还好，就默写最后一空有点疑问，但是似乎很多同学也写得这那句话，作文呢，我的题目是 <strong>《拥抱属于我们自己的天空》</strong> ，然后把老师给我写的那句： <strong>每一朵花都有自己的花期，我期待你的花期到来</strong> 用进去了，就大概写了个充满花的天空，花都迎来了自己的花期和青春结合了一波。</p>
+<h2 id="数学"><a href="#数学" class="headerlink" title="数学"></a>数学</h2><p>数学这回草稿纸打满了，平常应用题第二问做不出来的也做出来了，反正能考上60是没问题的，不想补考哇！！！！！！！！！！</p>
+<h2 id="英语"><a href="#英语" class="headerlink" title="英语"></a>英语</h2><p>我原本以为这回的英语可以玩个三四十分钟，结果呢，十多分钟，那听力填空给我难住了，有个什么人，他说了句who doesn’t like，结果它前面的提问是反着来的，我也不知道填啥，填了个good，但是前面是an，我直接没看到，白白扣了两分，应该会扣4分这一大道题，还有一个不清楚，短文阅读理解填空的话，感觉还行，就是不知道我概括的怎么样。</p>
+<h2 id="物理和化学"><a href="#物理和化学" class="headerlink" title="物理和化学"></a>物理和化学</h2><p>俩都不好，物理考之前死磕了一下公式，结果发现用的地方貌似很少，估计还是个不及格，化学也到差不差，反正尽力了，无所谓啦！</p>
+<h2 id="政治历史"><a href="#政治历史" class="headerlink" title="政治历史"></a>政治历史</h2><p>我以为他还是4点半考完，我看了看3点40多还差三道题，我还想着没啥，然后来个 <strong>距离考试结束还有十分钟，请注意掌握时间</strong> ，直接给我整蒙了，在那疯狂写，好在还是写完了，这回的历史不得不说有点难度。</p>
+<h1 id="趣事"><a href="#趣事" class="headerlink" title="趣事"></a>趣事</h1><h2 id="这里的人"><a href="#这里的人" class="headerlink" title="这里的人"></a>这里的人</h2><p>文理附中的人都好壮啊，我还遇到了我的小学同学，他也很壮啊，他学习和体育都很好！羡慕了，排队打面的时候也遇到一个，都很壮。</p>
+<h2 id="打鼾的同学"><a href="#打鼾的同学" class="headerlink" title="打鼾的同学"></a>打鼾的同学</h2><p>我们这寝室里有个平时上课很困倦的同学，他困的时候入睡速度极快，要不了两分钟就开始打鼾了，我们刚躺下没多久，他就开始打鼾，我们就开始笑，他就醒了，没笑了，睡了，又开始打鼾了，但是我们相处还是挺愉快的！</p>
+<h2 id="惊人物价"><a href="#惊人物价" class="headerlink" title="惊人物价"></a>惊人物价</h2><p>9块钱一瓶可能还没有300ml的酸奶，给我们都看蒙了，当然也没有人去买啦！</p>
+<h2 id="提前交卷的人"><a href="#提前交卷的人" class="headerlink" title="提前交卷的人"></a>提前交卷的人</h2><p>我们这考试有个同学回回都提前交卷，不知道是做的快和对还是想赶紧走，但是她不是那种三十分钟后能走就走的那种，她貌似是是答完了再走的。</p>
+<h1 id="结尾"><a href="#结尾" class="headerlink" title="结尾"></a>结尾</h1><p>没有啦，初中生活也结束啦，我也毕业啦，希望能考上理想的高中吧！祝各位考生也可以金榜题名！</p>
+</div>]]></content>
+      <categories>
+        <category>中考</category>
+        <category>纪念</category>
+      </categories>
+      <tags>
+        <tag>大事</tag>
+        <tag>纪念</tag>
+        <tag>中考</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>汪星走好</title>
     <url>/posts/10605/</url>
     <content><![CDATA[<div id="postchat_postcontent"><p>好吧，这是一个令我很悲伤的事情，也是意料之外的。<br>看标题，相信各位都猜出什么来了，我的狗死了，就…真的挺突然的。拖更了两个星期，它不会怪我吧。</p>
@@ -1492,6 +1492,90 @@
       </categories>
       <tags>
         <tag>梦，杂记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>矛盾心理</title>
+    <url>/posts/25667/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><p>不知道各位有没有这样的一种心理，就跟我一样，在学校的时候期待放假，总是期盼着周五的到来，愉快的周末一过，然后就这么日复一日的期待了，但是到了很长的假期，太久没见到自己的好朋友，又会萌生出一种想回学校见到老师同学的感觉，但是到了学校又不想在学校的这种心理。</p>
+<h1 id="什么是矛盾心理"><a href="#什么是矛盾心理" class="headerlink" title="什么是矛盾心理"></a>什么是矛盾心理</h1><p>因为我不好描述所以直接请高人！那就是<strong>Deepseek</strong>！<br>Deepseek给出了以下回答<br>好的，我们来详细阐述一下“矛盾心理”。</p>
+<p><strong>简单来说，矛盾心理是指一个人在同一时间、对同一对象（人、事、物、想法、决定等）同时体验到两种或多种相互矛盾、对立、甚至冲突的情感和&#x2F;或态度。</strong></p>
+<p>这是一种非常普遍且正常的心理现象，几乎每个人都会在生活中反复经历。它反映了人类情感和认知的复杂性。</p>
+<p><strong>核心特征：</strong></p>
+<ol>
+<li><strong>并存性：</strong> 关键点在于这些矛盾的感觉或想法是<strong>同时存在</strong>的，而不是快速交替出现。你并不是一会儿喜欢、一会儿讨厌；而是两种感觉（喜欢和讨厌）在那一刻<strong>同时</strong>存在于你的心中。</li>
+<li><strong>对立性：</strong> 这些并存的感觉或想法通常是<strong>相反的、对立的</strong>，例如：<ul>
+<li>爱与恨</li>
+<li>渴望与恐惧</li>
+<li>喜悦与悲伤</li>
+<li>吸引与排斥</li>
+<li>想要与不想要</li>
+<li>赞同与反对</li>
+<li>确定与怀疑</li>
+</ul>
+</li>
+<li><strong>指向同一对象：</strong> 这些矛盾的情感或想法是针对<strong>同一个目标</strong>产生的。比如，你对某个人既爱又恨（而不是爱A恨B）；你对某个决定既向往又害怕；你对某个物品既想要又觉得不该要。</li>
+</ol>
+<p><strong>为什么会产生矛盾心理？</strong></p>
+<p>矛盾心理的产生源于多种因素的复杂交织：</p>
+<ol>
+<li><strong>对象的复杂性：</strong> 现实世界中的人、事、物很少是绝对好或绝对坏的。它们往往具有多面性，既有吸引人的优点，也有让人担忧或反感的缺点。</li>
+<li><strong>需求&#x2F;价值的冲突：</strong> 我们内心往往有多种不同的需求、欲望、价值观或目标，它们有时会相互冲突。<ul>
+<li><strong>例如：</strong> 想追求事业成功（价值：成就）vs. 想多陪伴家人（价值：亲情）；想享受美食（欲望）vs. 想保持健康（需求）。</li>
+</ul>
+</li>
+<li><strong>对未来的不确定性：</strong> 做决定时，不同的选择通向不同的未来，各自有利弊和风险。我们既渴望某个选择带来的好处，又恐惧它可能带来的坏处或失去另一个选择的机会。</li>
+<li><strong>过去的经验：</strong> 过去的创伤、负面经历或积极经历都可能影响当前的态度，导致爱与恨、信任与怀疑并存。</li>
+<li><strong>社会规范与个人欲望的冲突：</strong> “我应该做什么”（社会&#x2F;道德规范） vs. “我想做什么”（个人欲望）。</li>
+<li><strong>信息不足或过载：</strong> 当信息不足以清晰判断，或者信息太多难以整合时，就容易产生矛盾感。</li>
+<li><strong>人格特质：</strong> 有些人（如高神经质、高开放性的人）可能更容易或更频繁地体验到矛盾心理。</li>
+</ol>
+<p><strong>矛盾心理的表现：</strong></p>
+<ul>
+<li><strong>犹豫不决：</strong> 在做决定时反复权衡，难以抉择，感觉“怎么选都不对”或“怎么选都有遗憾”。</li>
+<li><strong>内心挣扎：</strong> 体验到强烈的内心冲突、拉扯感、焦虑或不安。</li>
+<li><strong>情绪复杂：</strong> 对同一对象同时感受到快乐和悲伤、满足和失落、亲近和疏远等。</li>
+<li><strong>行为矛盾：</strong> 有时表现出前后不一致的行为（比如，想靠近又推开某人）。</li>
+<li><strong>反复思考：</strong> 不停地思考同一个问题，试图找到完美的解决方案，但往往陷入僵局。</li>
+</ul>
+<p><strong>例子：</strong></p>
+<ol>
+<li><strong>职场：</strong> 想辞职追求梦想（渴望自由、激情）vs. 害怕失去稳定收入和社会保障（恐惧风险、不确定性）。</li>
+<li><strong>感情：</strong> 深爱着伴侣（爱、依恋）vs. 又因某些问题感到非常不满甚至怨恨（愤怒、失望）。</li>
+<li><strong>重大决定：</strong> 想接受一份国外的高薪工作（机会、成长）vs. 舍不得离开家人朋友和熟悉的环境（依恋、安全感）。</li>
+<li><strong>日常小事：</strong> 想吃一块美味的蛋糕（渴望、愉悦）vs. 担心发胖或影响健康（顾虑、克制）。</li>
+<li><strong>对父母：</strong> 感激父母的养育之恩（爱、感恩）vs. 对他们过度的控制感到窒息和愤怒（怨恨、反抗）。</li>
+</ol>
+<p><strong>矛盾心理的意义：</strong></p>
+<ul>
+<li><strong>适应性功能：</strong> 它提醒我们事物是复杂的，促使我们更全面地思考问题，权衡利弊，避免冲动决策。它是深度思考和情感成熟的一种表现。</li>
+<li><strong>成长的契机：</strong> 面对和解决内心的矛盾，往往能带来更深层次的自我认识和人格整合。</li>
+<li><strong>人际关系复杂性：</strong> 反映了人际关系的真实状态——爱恨交织是许多深层关系的常态。</li>
+</ul>
+<p><strong>如何处理矛盾心理？</strong></p>
+<ol>
+<li><strong>接纳而非抗拒：</strong> 首先认识到这是正常的心理现象，不要因此过度批判自己。允许矛盾的存在。</li>
+<li><strong>深入探索：</strong> 静下心来，清晰地识别出相互冲突的具体情感和想法是什么？各自的理由和来源是什么？写下来可能有助于梳理。</li>
+<li><strong>评估权重：</strong> 尝试评估这些相互冲突的因素对你个人而言的重要性和优先级。</li>
+<li><strong>寻求更多信息&#x2F;视角：</strong> 如果是不确定性导致的矛盾，尝试收集更多信息或寻求信任的人的客观建议。</li>
+<li><strong>接受不完美&#x2F;妥协：</strong> 认识到很少有完美的、完全没有代价的选择。学会在利弊权衡后做出“足够好”的决定，并接受随之而来的得失。</li>
+<li><strong>与矛盾共存：</strong> 有时矛盾无法完全解决（比如对复杂人物的感情），需要学会与这种复杂性和不确定性共处，专注于当下能做的事情。</li>
+<li><strong>寻求专业帮助：</strong> 如果矛盾心理导致持续强烈的痛苦、焦虑、抑郁，或者严重影响了生活功能和决策能力，寻求心理咨询师的帮助是非常有益的。</li>
+</ol>
+<p><strong>总结：</strong></p>
+<p>矛盾心理是人类情感和认知丰富性和复杂性的核心体现。它不是弱点或错误，而是面对复杂世界和自身复杂需求时的自然反应。理解、接纳并学会管理矛盾心理，是提升自我认知、做出更明智决策以及获得内心平和的重要一步。</p>
+<h2 id="通俗一点"><a href="#通俗一点" class="headerlink" title="通俗一点"></a>通俗一点</h2><p>说白了就是有时候不喜欢的东西某些时候却喜欢了，比如我开头提到的在学校想放假，放假久了没看到同学之类的就又想回学校看他们等等</p>
+<h1 id="我是什么时候有这种感觉的？"><a href="#我是什么时候有这种感觉的？" class="headerlink" title="我是什么时候有这种感觉的？"></a>我是什么时候有这种感觉的？</h1><p>哈这个就不好说了，最有印象的时候是疫情还是重庆高温放假上网课的时候，我发了一条说说<br>这是我第一次有着这样的感觉，可是真到了开学，过了几个星期，甚至一个星期不到，我又想回家了，这样的一个心理就这么一直反反复复困扰着我。<br><img src="https://jsd.20097747.xyz/gh/dreamerhe114514/picx-images-hosting@master/image.96a03lb05r.webp" alt="shuoshuo"></p>
+<h2 id="毕业后的矛盾心理"><a href="#毕业后的矛盾心理" class="headerlink" title="毕业后的矛盾心理"></a>毕业后的矛盾心理</h2><p>这个心理其实是在毕业前的几个星期就有了，前几个星期，尤其是考试前的最后一个星期，我开始舍不得我们班的一些同学，一些老师，考完试之后这种感觉更加有了，尤其是看见那张纸上写着同学的名字和寄语，这种感觉更加深了。</p>
+<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>我们总说矛盾，又矛又盾，总是自相矛盾，这种情况很常见，甚至我们也可能是这样的人。<br>其实吧，写到这里，也不知道该写什么了，这篇文章似乎也只能草草结尾了，但我们的未来仍在继续！</p>
+</div>]]></content>
+      <categories>
+        <category>小记</category>
+        <category>杂记</category>
+      </categories>
+      <tags>
+        <tag>杂记</tag>
+        <tag>小记</tag>
       </tags>
   </entry>
   <entry>
@@ -2362,90 +2446,6 @@
       </tags>
   </entry>
   <entry>
-    <title>矛盾心理</title>
-    <url>/posts/25667/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><p>不知道各位有没有这样的一种心理，就跟我一样，在学校的时候期待放假，总是期盼着周五的到来，愉快的周末一过，然后就这么日复一日的期待了，但是到了很长的假期，太久没见到自己的好朋友，又会萌生出一种想回学校见到老师同学的感觉，但是到了学校又不想在学校的这种心理。</p>
-<h1 id="什么是矛盾心理"><a href="#什么是矛盾心理" class="headerlink" title="什么是矛盾心理"></a>什么是矛盾心理</h1><p>因为我不好描述所以直接请高人！那就是<strong>Deepseek</strong>！<br>Deepseek给出了以下回答<br>好的，我们来详细阐述一下“矛盾心理”。</p>
-<p><strong>简单来说，矛盾心理是指一个人在同一时间、对同一对象（人、事、物、想法、决定等）同时体验到两种或多种相互矛盾、对立、甚至冲突的情感和&#x2F;或态度。</strong></p>
-<p>这是一种非常普遍且正常的心理现象，几乎每个人都会在生活中反复经历。它反映了人类情感和认知的复杂性。</p>
-<p><strong>核心特征：</strong></p>
-<ol>
-<li><strong>并存性：</strong> 关键点在于这些矛盾的感觉或想法是<strong>同时存在</strong>的，而不是快速交替出现。你并不是一会儿喜欢、一会儿讨厌；而是两种感觉（喜欢和讨厌）在那一刻<strong>同时</strong>存在于你的心中。</li>
-<li><strong>对立性：</strong> 这些并存的感觉或想法通常是<strong>相反的、对立的</strong>，例如：<ul>
-<li>爱与恨</li>
-<li>渴望与恐惧</li>
-<li>喜悦与悲伤</li>
-<li>吸引与排斥</li>
-<li>想要与不想要</li>
-<li>赞同与反对</li>
-<li>确定与怀疑</li>
-</ul>
-</li>
-<li><strong>指向同一对象：</strong> 这些矛盾的情感或想法是针对<strong>同一个目标</strong>产生的。比如，你对某个人既爱又恨（而不是爱A恨B）；你对某个决定既向往又害怕；你对某个物品既想要又觉得不该要。</li>
-</ol>
-<p><strong>为什么会产生矛盾心理？</strong></p>
-<p>矛盾心理的产生源于多种因素的复杂交织：</p>
-<ol>
-<li><strong>对象的复杂性：</strong> 现实世界中的人、事、物很少是绝对好或绝对坏的。它们往往具有多面性，既有吸引人的优点，也有让人担忧或反感的缺点。</li>
-<li><strong>需求&#x2F;价值的冲突：</strong> 我们内心往往有多种不同的需求、欲望、价值观或目标，它们有时会相互冲突。<ul>
-<li><strong>例如：</strong> 想追求事业成功（价值：成就）vs. 想多陪伴家人（价值：亲情）；想享受美食（欲望）vs. 想保持健康（需求）。</li>
-</ul>
-</li>
-<li><strong>对未来的不确定性：</strong> 做决定时，不同的选择通向不同的未来，各自有利弊和风险。我们既渴望某个选择带来的好处，又恐惧它可能带来的坏处或失去另一个选择的机会。</li>
-<li><strong>过去的经验：</strong> 过去的创伤、负面经历或积极经历都可能影响当前的态度，导致爱与恨、信任与怀疑并存。</li>
-<li><strong>社会规范与个人欲望的冲突：</strong> “我应该做什么”（社会&#x2F;道德规范） vs. “我想做什么”（个人欲望）。</li>
-<li><strong>信息不足或过载：</strong> 当信息不足以清晰判断，或者信息太多难以整合时，就容易产生矛盾感。</li>
-<li><strong>人格特质：</strong> 有些人（如高神经质、高开放性的人）可能更容易或更频繁地体验到矛盾心理。</li>
-</ol>
-<p><strong>矛盾心理的表现：</strong></p>
-<ul>
-<li><strong>犹豫不决：</strong> 在做决定时反复权衡，难以抉择，感觉“怎么选都不对”或“怎么选都有遗憾”。</li>
-<li><strong>内心挣扎：</strong> 体验到强烈的内心冲突、拉扯感、焦虑或不安。</li>
-<li><strong>情绪复杂：</strong> 对同一对象同时感受到快乐和悲伤、满足和失落、亲近和疏远等。</li>
-<li><strong>行为矛盾：</strong> 有时表现出前后不一致的行为（比如，想靠近又推开某人）。</li>
-<li><strong>反复思考：</strong> 不停地思考同一个问题，试图找到完美的解决方案，但往往陷入僵局。</li>
-</ul>
-<p><strong>例子：</strong></p>
-<ol>
-<li><strong>职场：</strong> 想辞职追求梦想（渴望自由、激情）vs. 害怕失去稳定收入和社会保障（恐惧风险、不确定性）。</li>
-<li><strong>感情：</strong> 深爱着伴侣（爱、依恋）vs. 又因某些问题感到非常不满甚至怨恨（愤怒、失望）。</li>
-<li><strong>重大决定：</strong> 想接受一份国外的高薪工作（机会、成长）vs. 舍不得离开家人朋友和熟悉的环境（依恋、安全感）。</li>
-<li><strong>日常小事：</strong> 想吃一块美味的蛋糕（渴望、愉悦）vs. 担心发胖或影响健康（顾虑、克制）。</li>
-<li><strong>对父母：</strong> 感激父母的养育之恩（爱、感恩）vs. 对他们过度的控制感到窒息和愤怒（怨恨、反抗）。</li>
-</ol>
-<p><strong>矛盾心理的意义：</strong></p>
-<ul>
-<li><strong>适应性功能：</strong> 它提醒我们事物是复杂的，促使我们更全面地思考问题，权衡利弊，避免冲动决策。它是深度思考和情感成熟的一种表现。</li>
-<li><strong>成长的契机：</strong> 面对和解决内心的矛盾，往往能带来更深层次的自我认识和人格整合。</li>
-<li><strong>人际关系复杂性：</strong> 反映了人际关系的真实状态——爱恨交织是许多深层关系的常态。</li>
-</ul>
-<p><strong>如何处理矛盾心理？</strong></p>
-<ol>
-<li><strong>接纳而非抗拒：</strong> 首先认识到这是正常的心理现象，不要因此过度批判自己。允许矛盾的存在。</li>
-<li><strong>深入探索：</strong> 静下心来，清晰地识别出相互冲突的具体情感和想法是什么？各自的理由和来源是什么？写下来可能有助于梳理。</li>
-<li><strong>评估权重：</strong> 尝试评估这些相互冲突的因素对你个人而言的重要性和优先级。</li>
-<li><strong>寻求更多信息&#x2F;视角：</strong> 如果是不确定性导致的矛盾，尝试收集更多信息或寻求信任的人的客观建议。</li>
-<li><strong>接受不完美&#x2F;妥协：</strong> 认识到很少有完美的、完全没有代价的选择。学会在利弊权衡后做出“足够好”的决定，并接受随之而来的得失。</li>
-<li><strong>与矛盾共存：</strong> 有时矛盾无法完全解决（比如对复杂人物的感情），需要学会与这种复杂性和不确定性共处，专注于当下能做的事情。</li>
-<li><strong>寻求专业帮助：</strong> 如果矛盾心理导致持续强烈的痛苦、焦虑、抑郁，或者严重影响了生活功能和决策能力，寻求心理咨询师的帮助是非常有益的。</li>
-</ol>
-<p><strong>总结：</strong></p>
-<p>矛盾心理是人类情感和认知丰富性和复杂性的核心体现。它不是弱点或错误，而是面对复杂世界和自身复杂需求时的自然反应。理解、接纳并学会管理矛盾心理，是提升自我认知、做出更明智决策以及获得内心平和的重要一步。</p>
-<h2 id="通俗一点"><a href="#通俗一点" class="headerlink" title="通俗一点"></a>通俗一点</h2><p>说白了就是有时候不喜欢的东西某些时候却喜欢了，比如我开头提到的在学校想放假，放假久了没看到同学之类的就又想回学校看他们等等</p>
-<h1 id="我是什么时候有这种感觉的？"><a href="#我是什么时候有这种感觉的？" class="headerlink" title="我是什么时候有这种感觉的？"></a>我是什么时候有这种感觉的？</h1><p>哈这个就不好说了，最有印象的时候是疫情还是重庆高温放假上网课的时候，我发了一条说说<br>这是我第一次有着这样的感觉，可是真到了开学，过了几个星期，甚至一个星期不到，我又想回家了，这样的一个心理就这么一直反反复复困扰着我。<br><img src="https://jsd.20097747.xyz/gh/dreamerhe114514/picx-images-hosting@master/image.96a03lb05r.webp" alt="shuoshuo"></p>
-<h2 id="毕业后的矛盾心理"><a href="#毕业后的矛盾心理" class="headerlink" title="毕业后的矛盾心理"></a>毕业后的矛盾心理</h2><p>这个心理其实是在毕业前的几个星期就有了，前几个星期，尤其是考试前的最后一个星期，我开始舍不得我们班的一些同学，一些老师，考完试之后这种感觉更加有了，尤其是看见那张纸上写着同学的名字和寄语，这种感觉更加深了。</p>
-<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>我们总说矛盾，又矛又盾，总是自相矛盾，这种情况很常见，甚至我们也可能是这样的人。<br>其实吧，写到这里，也不知道该写什么了，这篇文章似乎也只能草草结尾了，但我们的未来仍在继续！</p>
-</div>]]></content>
-      <categories>
-        <category>小记</category>
-        <category>杂记</category>
-      </categories>
-      <tags>
-        <tag>杂记</tag>
-        <tag>小记</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>石河伦吾和他的朋友们游后感</title>
     <url>/posts/44866/</url>
     <content><![CDATA[<div id="postchat_postcontent"><h1 id="简单介绍游戏"><a href="#简单介绍游戏" class="headerlink" title="简单介绍游戏"></a>简单介绍游戏</h1><p>这里采用官方简介和我自己的话来介绍一下</p>
@@ -2560,6 +2560,23 @@
       </tags>
   </entry>
   <entry>
+    <title>绝区零等级吐槽</title>
+    <url>/posts/61251/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><p>绝区零也是在7.4正式开服啦！虽然我是7.5进游戏的，uid也排到了25开头，但是我还是忍不住吐槽这么一款我<strong>喜欢</strong>的游戏</p>
+<h1 id="废肝"><a href="#废肝" class="headerlink" title="废肝"></a>废肝</h1><p>咱别的不说，废肝那绝对是一流的游戏，好像挺废话，米哈游的游戏哪个不肝？反正我玩的都挺肝<span class="password-protected">原神不用多说，绝门已经在这里说了啦</span><br>emm怎么说呢，开局的前20级都还好，一天之内就可以打到，之前听说25级可以联机，然后狂肝一天，从6点肝到第二天的凌晨一点多，结果，tnnd居然是只能副本联机，朋友跟我说还以为是原神的那种无忧无虑，随便街上乱逛的，看了B站视频，tnnd居然是！副本联机？？？他居然只能副本联机？就很无语啦<br>但是后期就很那啥了，因为等级制度会扯到你的任务，没记错是20级有一个26级有一个，然后是34，36，当前我是31级，是真的肝，虽然出了俩鲨鱼妹啦！也搞了一个命座！虽然以后可能出不了满命了~~~<br>目前已经开服7天了哎（7.9的文章11号才写的~），可是我还在那31级卡着，一级6000多经验，任务多的一次给600，一次材料是400，和周本，等等的途径获得经验，但是后期去开小卡格车是真的难搞，因为小卡格车只有60还是50经验来着。</p>
+<h1 id="升级所需经验稍多，给的少"><a href="#升级所需经验稍多，给的少" class="headerlink" title="升级所需经验稍多，给的少"></a>升级所需经验稍多，给的少</h1><p>这句话就是说升级需要的经验很多，但是给的经验很少！开头的25级我倒是没什么怨言，但是到后面就很那啥了，真的肝啊！每次给那么几百，后面要6000多，不知道该怎么搞了，也不知道他们那群牛人怎么搞得，两天32级，现在都有42级的了，对此我只想问肝还好嘛？</p>
+<h1 id="个人看法"><a href="#个人看法" class="headerlink" title="个人看法"></a>个人看法</h1><p>emm，我感觉这段话扯得还比较多，我认为身为一个游戏吧，应该重在体验，虽然我是一个剧情党，看看剧情，打打敌人，在这种爽快的体验下进行游戏，但是吧，咱们也需要一点小坎坷，虽然过程比较久，但是过完了之后的感觉是真的不赖啊！像极了人生中的坎坷不是吗？过了这道坎，那就是美美的甜啦！<span class="password-protected">md中二病犯了（确信）</span><br>好好体验游戏中的主线，支线，委托，甚至去游戏厅打打贪吃蛇也行，毕竟我才发现还可以得菲林啊，感觉错过了一个亿，但是也是真肝，不过，咱还可以把我们的代理人拉出来聊聊啊！这个功能似乎是在30级解锁，没记错的话让你先约安比，然后就可以约别人啦！一段时间后，约了比利，熊哥————本，妮可，等等角色，当信赖度达到一定等级还可以领东西哦<del>就是Esc，手机是左上角那个界面还可以换成他们哦</del>那多安逸。<br>所以，真的觉得无聊的话，不妨游戏厅搞一波？肝就肝吧，毕竟1.0的维多利亚剧情后就没了！刚开服就没了，那不很没意思吗？好好体验吧~！</p>
+</div>]]></content>
+      <categories>
+        <category>游戏</category>
+        <category>绝区零</category>
+      </categories>
+      <tags>
+        <tag>游戏</tag>
+        <tag>绝区零</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>绝区零新剧情剧情体验+鸣潮？初？体验</title>
     <url>/posts/4410/</url>
     <content><![CDATA[<div id="postchat_postcontent"><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>嗨嗨嗨，最近也是绝区零1.5更新了，也是立马就玩上了，伊芙琳姐姐好飒，嘿嘿，也是又开始玩上了鸣潮，嘻嘻。</p>
@@ -2615,23 +2632,6 @@
         <tag>绝区零</tag>
         <tag>zzz</tag>
         <tag>鸣潮</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>绝区零等级吐槽</title>
-    <url>/posts/61251/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><p>绝区零也是在7.4正式开服啦！虽然我是7.5进游戏的，uid也排到了25开头，但是我还是忍不住吐槽这么一款我<strong>喜欢</strong>的游戏</p>
-<h1 id="废肝"><a href="#废肝" class="headerlink" title="废肝"></a>废肝</h1><p>咱别的不说，废肝那绝对是一流的游戏，好像挺废话，米哈游的游戏哪个不肝？反正我玩的都挺肝<span class="password-protected">原神不用多说，绝门已经在这里说了啦</span><br>emm怎么说呢，开局的前20级都还好，一天之内就可以打到，之前听说25级可以联机，然后狂肝一天，从6点肝到第二天的凌晨一点多，结果，tnnd居然是只能副本联机，朋友跟我说还以为是原神的那种无忧无虑，随便街上乱逛的，看了B站视频，tnnd居然是！副本联机？？？他居然只能副本联机？就很无语啦<br>但是后期就很那啥了，因为等级制度会扯到你的任务，没记错是20级有一个26级有一个，然后是34，36，当前我是31级，是真的肝，虽然出了俩鲨鱼妹啦！也搞了一个命座！虽然以后可能出不了满命了~~~<br>目前已经开服7天了哎（7.9的文章11号才写的~），可是我还在那31级卡着，一级6000多经验，任务多的一次给600，一次材料是400，和周本，等等的途径获得经验，但是后期去开小卡格车是真的难搞，因为小卡格车只有60还是50经验来着。</p>
-<h1 id="升级所需经验稍多，给的少"><a href="#升级所需经验稍多，给的少" class="headerlink" title="升级所需经验稍多，给的少"></a>升级所需经验稍多，给的少</h1><p>这句话就是说升级需要的经验很多，但是给的经验很少！开头的25级我倒是没什么怨言，但是到后面就很那啥了，真的肝啊！每次给那么几百，后面要6000多，不知道该怎么搞了，也不知道他们那群牛人怎么搞得，两天32级，现在都有42级的了，对此我只想问肝还好嘛？</p>
-<h1 id="个人看法"><a href="#个人看法" class="headerlink" title="个人看法"></a>个人看法</h1><p>emm，我感觉这段话扯得还比较多，我认为身为一个游戏吧，应该重在体验，虽然我是一个剧情党，看看剧情，打打敌人，在这种爽快的体验下进行游戏，但是吧，咱们也需要一点小坎坷，虽然过程比较久，但是过完了之后的感觉是真的不赖啊！像极了人生中的坎坷不是吗？过了这道坎，那就是美美的甜啦！<span class="password-protected">md中二病犯了（确信）</span><br>好好体验游戏中的主线，支线，委托，甚至去游戏厅打打贪吃蛇也行，毕竟我才发现还可以得菲林啊，感觉错过了一个亿，但是也是真肝，不过，咱还可以把我们的代理人拉出来聊聊啊！这个功能似乎是在30级解锁，没记错的话让你先约安比，然后就可以约别人啦！一段时间后，约了比利，熊哥————本，妮可，等等角色，当信赖度达到一定等级还可以领东西哦<del>就是Esc，手机是左上角那个界面还可以换成他们哦</del>那多安逸。<br>所以，真的觉得无聊的话，不妨游戏厅搞一波？肝就肝吧，毕竟1.0的维多利亚剧情后就没了！刚开服就没了，那不很没意思吗？好好体验吧~！</p>
-</div>]]></content>
-      <categories>
-        <category>游戏</category>
-        <category>绝区零</category>
-      </categories>
-      <tags>
-        <tag>游戏</tag>
-        <tag>绝区零</tag>
       </tags>
   </entry>
   <entry>
@@ -2709,26 +2709,6 @@
       </tags>
   </entry>
   <entry>
-    <title>迎接属于我们的花期</title>
-    <url>/posts/22783/</url>
-    <content><![CDATA[<div id="postchat_postcontent"><h1 id="创作缘由"><a href="#创作缘由" class="headerlink" title="创作缘由"></a>创作缘由</h1><p>其实我感觉每次打个前言之类的是不是多余了，那就简单介绍一下这篇文章的背景吧。<br>创这篇文章的缘由呢就是因为老师在我的emm……算是毕业的纪念的一张纸上面写下了一句**<font clolor=red>每一朵花都有自己的花期，我期待你的花期到来。</font><strong>，于是便有了这篇文章，感慨也挺多的，中考作文要求写天空，我就直接改了一下写了一篇《拥抱属于我们的天空》最近几篇文章也都在写毕业之类的，那就进入正题了吧。PS:<span class="password-protected">我是想像之前写文章那么写的，但是想了想，就当写作文吧，就当写给阅卷老师看的</span><br>当然呢，为了让这篇文章更美，向Deepseek大神</strong>借用<strong>了</strong>一点**佳句，不得不说Deepseek大神写的还挺好QWQ，我用了就是我滴啦QWQ</p>
-<h1 id="迎接属于我们的花期"><a href="#迎接属于我们的花期" class="headerlink" title="迎接属于我们的花期"></a>迎接属于我们的花期</h1><p>“每一朵花都有属于自己的花期，我期待你的花期到来。”这句话是我的语文老师在毕业留给我的一句寄语。<br>这句话虽然短小，但是十分精悍，短短几个字里融入了巨大的希望。<br>花期是什么？花期是指开花季节，指植物每年开花的季节或月份，我来理解的简单一点就是花开放的时期，生命里最旺盛的时候，这句话让我对未来充满了希望。<br>正值青春的我们，又怎么不是正属于我们的花期呢？它可能还没到来，但也在我们的心中发芽，正为破土而出做出准备！</p>
-<span class="password-protected">PS:写着写着又往毕业写了，虽然我不是很想写毕业，然后就在这卡壳了......恼，于是向大神请教思路了QWQ</span>
-<p>初一的好奇与试探，如同种子在湿润的土壤里悄然萌动，怯生生地探出嫩芽，贪婪地汲取着知识的阳光雨露。想当初第一次跨进校园，校园里志愿者学长学姐们进来问我哪个班的，回答完我的班级后呢，他便帮我搬东西搬到了宿舍，到了宿舍我铺好了床就去教室了，我到老师那报了名，走进了教室，一切都是那么的熟悉与陌生，前几天熟悉了老师和课程，还记得我那一次迟到是因为找不到教室了，还有一次老师拖堂上了厕所回来晚了让我们罚站又发现是自己的问题，又让我们回到座位上了……也许真像她初三快要毕业我们给她庆祝的那节课上她所说的<font clolor=red><strong>绝对不是有意的，都是为了我们好之类的</strong></font>。</p>
-<span class="password-protected">那么，既然有试探，那就有试探中的痛苦啦，怎么说呢，惩罚？全班惩罚？这个呢，其实要写也写得出来，但是感觉写出来就成仇恨文了，就不写啦，这段也就注释掉啦。</span>
-<p>初一刚开始呢，老师们给我的感觉也都挺好的，到了后面呢，慢慢开始熟悉，发现有些老师也变了一些<span class="password-protected">怎么又像那仇恨文了....</span>，但，这儿算是更深入的了解吧。<br>“初二的风雨与拔节，是枝干在挑战中变得坚韧。试卷堆叠如沃土，难题的磨砺是必要的风雨，而每一次跌倒后爬起，都在为未来的花蕾积蓄着破土的能量。”初二呢，其实还好，下学期的第三节晚自习开始，渐渐开始有了负担，但是呢，班上的各位也都在坚持的努力，初二呢，换了数学老师，陪我们走到了最后，也迎来了物理老师，迎接着新的学科，新的困难，但也都一一解决啦！<br>“初三的冲刺与沉淀，是蓓蕾在黎明前最深沉的酝酿。百日誓师的呐喊犹在耳畔，深夜孤灯的剪影刻在心间，那并肩作战的拼搏，那相互扶持的暖意，是滋养花苞最醇厚的琼浆。”初三这一年，感慨其实挺多的，犯过事情，得过表扬，也去德育处站过，但是，这些也许是我这朵花开放出来途中的艰难困苦吧！但在最后呢，我希望自己是不给自己留遗憾啦，自己也算拼了一把了吧，平时考试数学草稿纸上练字画画，这一次居然打满了，平时英语考试做完还剩三十四分钟，物理考试之前也死磕了公式，老师发那张公式卷子，我也在上面重复的拿笔写着，重复一遍又一遍，希望形成肌肉记忆，但是呢，有一点帮助吧，不算很多，应用题后面还是不会做，但是呢，努力过了，不留遗憾了，也值得！<span class="password-protected">虽然写到这里的时候有个遗憾，26号发成绩，结果27号要回学校补考，拿到成绩后就需要补考了，希望只有初二的地理我要补考，其它的不补考啊！！！！！！！！</span><br>“原来，真正的‘迎接花期’，并非被动等待一朵花的自然开放。它是在每一个平凡日夜里的默默扎根，是在风雨来袭时的咬牙坚持，是在阳光普照时的奋力生长。初中三年，正是我们用行动谱写的‘迎接’序曲。此刻，带着这份沉淀的力量与不灭的热望，让我们以青春的名义宣告：未来，无论花期何时盛放，我们都已准备好，以最美的姿态，迎接它！”</p>
-<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>希望各位能考出个好成绩！</p>
-</div>]]></content>
-      <categories>
-        <category>小记</category>
-        <category>杂记</category>
-      </categories>
-      <tags>
-        <tag>杂记</tag>
-        <tag>小记</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>近日小记（1）</title>
     <url>/posts/31292/</url>
     <content><![CDATA[<div id="postchat_postcontent"><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>本次小记为5月5日-5月17日的小记，想的起来的就想，想不起来的就算了QWQ~~</p>
@@ -2747,6 +2727,26 @@
         <category>小记</category>
       </categories>
       <tags>
+        <tag>小记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>迎接属于我们的花期</title>
+    <url>/posts/22783/</url>
+    <content><![CDATA[<div id="postchat_postcontent"><h1 id="创作缘由"><a href="#创作缘由" class="headerlink" title="创作缘由"></a>创作缘由</h1><p>其实我感觉每次打个前言之类的是不是多余了，那就简单介绍一下这篇文章的背景吧。<br>创这篇文章的缘由呢就是因为老师在我的emm……算是毕业的纪念的一张纸上面写下了一句**<font clolor=red>每一朵花都有自己的花期，我期待你的花期到来。</font><strong>，于是便有了这篇文章，感慨也挺多的，中考作文要求写天空，我就直接改了一下写了一篇《拥抱属于我们的天空》最近几篇文章也都在写毕业之类的，那就进入正题了吧。PS:<span class="password-protected">我是想像之前写文章那么写的，但是想了想，就当写作文吧，就当写给阅卷老师看的</span><br>当然呢，为了让这篇文章更美，向Deepseek大神</strong>借用<strong>了</strong>一点**佳句，不得不说Deepseek大神写的还挺好QWQ，我用了就是我滴啦QWQ</p>
+<h1 id="迎接属于我们的花期"><a href="#迎接属于我们的花期" class="headerlink" title="迎接属于我们的花期"></a>迎接属于我们的花期</h1><p>“每一朵花都有属于自己的花期，我期待你的花期到来。”这句话是我的语文老师在毕业留给我的一句寄语。<br>这句话虽然短小，但是十分精悍，短短几个字里融入了巨大的希望。<br>花期是什么？花期是指开花季节，指植物每年开花的季节或月份，我来理解的简单一点就是花开放的时期，生命里最旺盛的时候，这句话让我对未来充满了希望。<br>正值青春的我们，又怎么不是正属于我们的花期呢？它可能还没到来，但也在我们的心中发芽，正为破土而出做出准备！</p>
+<span class="password-protected">PS:写着写着又往毕业写了，虽然我不是很想写毕业，然后就在这卡壳了......恼，于是向大神请教思路了QWQ</span>
+<p>初一的好奇与试探，如同种子在湿润的土壤里悄然萌动，怯生生地探出嫩芽，贪婪地汲取着知识的阳光雨露。想当初第一次跨进校园，校园里志愿者学长学姐们进来问我哪个班的，回答完我的班级后呢，他便帮我搬东西搬到了宿舍，到了宿舍我铺好了床就去教室了，我到老师那报了名，走进了教室，一切都是那么的熟悉与陌生，前几天熟悉了老师和课程，还记得我那一次迟到是因为找不到教室了，还有一次老师拖堂上了厕所回来晚了让我们罚站又发现是自己的问题，又让我们回到座位上了……也许真像她初三快要毕业我们给她庆祝的那节课上她所说的<font clolor=red><strong>绝对不是有意的，都是为了我们好之类的</strong></font>。</p>
+<span class="password-protected">那么，既然有试探，那就有试探中的痛苦啦，怎么说呢，惩罚？全班惩罚？这个呢，其实要写也写得出来，但是感觉写出来就成仇恨文了，就不写啦，这段也就注释掉啦。</span>
+<p>初一刚开始呢，老师们给我的感觉也都挺好的，到了后面呢，慢慢开始熟悉，发现有些老师也变了一些<span class="password-protected">怎么又像那仇恨文了....</span>，但，这儿算是更深入的了解吧。<br>“初二的风雨与拔节，是枝干在挑战中变得坚韧。试卷堆叠如沃土，难题的磨砺是必要的风雨，而每一次跌倒后爬起，都在为未来的花蕾积蓄着破土的能量。”初二呢，其实还好，下学期的第三节晚自习开始，渐渐开始有了负担，但是呢，班上的各位也都在坚持的努力，初二呢，换了数学老师，陪我们走到了最后，也迎来了物理老师，迎接着新的学科，新的困难，但也都一一解决啦！<br>“初三的冲刺与沉淀，是蓓蕾在黎明前最深沉的酝酿。百日誓师的呐喊犹在耳畔，深夜孤灯的剪影刻在心间，那并肩作战的拼搏，那相互扶持的暖意，是滋养花苞最醇厚的琼浆。”初三这一年，感慨其实挺多的，犯过事情，得过表扬，也去德育处站过，但是，这些也许是我这朵花开放出来途中的艰难困苦吧！但在最后呢，我希望自己是不给自己留遗憾啦，自己也算拼了一把了吧，平时考试数学草稿纸上练字画画，这一次居然打满了，平时英语考试做完还剩三十四分钟，物理考试之前也死磕了公式，老师发那张公式卷子，我也在上面重复的拿笔写着，重复一遍又一遍，希望形成肌肉记忆，但是呢，有一点帮助吧，不算很多，应用题后面还是不会做，但是呢，努力过了，不留遗憾了，也值得！<span class="password-protected">虽然写到这里的时候有个遗憾，26号发成绩，结果27号要回学校补考，拿到成绩后就需要补考了，希望只有初二的地理我要补考，其它的不补考啊！！！！！！！！</span><br>“原来，真正的‘迎接花期’，并非被动等待一朵花的自然开放。它是在每一个平凡日夜里的默默扎根，是在风雨来袭时的咬牙坚持，是在阳光普照时的奋力生长。初中三年，正是我们用行动谱写的‘迎接’序曲。此刻，带着这份沉淀的力量与不灭的热望，让我们以青春的名义宣告：未来，无论花期何时盛放，我们都已准备好，以最美的姿态，迎接它！”</p>
+<h1 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h1><p>希望各位能考出个好成绩！</p>
+</div>]]></content>
+      <categories>
+        <category>小记</category>
+        <category>杂记</category>
+      </categories>
+      <tags>
+        <tag>杂记</tag>
         <tag>小记</tag>
       </tags>
   </entry>
