@@ -24,7 +24,8 @@
   
     <link rel="icon" href="https://jsd.20097747.xyz/gh/dreamerhe114514/picx-images-hosting@master/logo_PhotoGrid_PhotoGrid.5c1ap3fkqj.webp" type="image/x-icon">
   
-<meta name="generator" content="Hexo 8.1.1"></head>
+<meta name="generator" content="Hexo 8.1.1"><link rel="alternate" href="/rss.xml" title="追梦幻境·霞阴云之都" type="application/atom+xml">
+</head>
 <body>
   <header class="navbar">
   <div class="navbar-container">
@@ -177,6 +178,13 @@
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
+    </div>
+    <!-- 移动端天气组件 -->
+    <div class="navbar-mobile-weather">
+      <div class="weather-info">
+        <span class="weather-temp">--°C</span>
+        <span class="weather-desc">加载中...</span>
+      </div>
     </div>
     <nav class="navbar-mobile-nav">
       
@@ -332,27 +340,211 @@
   
   /* 天气组件样式 */
   .navbar-weather {
-    display: flex;
+    display: flex !important;
     align-items: center;
     margin-right: 1rem;
+    flex-shrink: 0;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
   
   .weather-info {
-    display: flex;
+    display: flex !important;
     align-items: center;
     gap: 0.5rem;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
   
   .weather-temp {
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--navbar-text);
+    white-space: nowrap;
+    display: inline !important;
+    visibility: visible !important;
   }
   
   .weather-desc {
     font-size: 0.8rem;
     color: var(--navbar-text);
     opacity: 0.8;
+    white-space: nowrap;
+    display: inline !important;
+    visibility: visible !important;
+  }
+  
+  /* 位置权限提示框样式 */
+  .location-permission-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: var(--navbar-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 100000;
+    max-width: 420px;
+    width: calc(100% - 40px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+  
+  .location-permission-modal.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  
+  .permission-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+  }
+  
+  .permission-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .permission-modal-content {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  
+  .permission-modal-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1.5rem 1rem;
+    color: var(--navbar-text);
+    flex-shrink: 0;
+  }
+  
+  .permission-modal-header svg {
+    color: var(--navbar-active);
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+  
+  .permission-modal-header h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--navbar-text);
+    white-space: nowrap;
+  }
+  
+  .permission-modal-body {
+    padding: 0 1.5rem 1.5rem;
+    color: var(--navbar-text);
+    flex: 1;
+  }
+  
+  .permission-modal-body p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0.5rem 0;
+    color: var(--navbar-text);
+    word-wrap: break-word;
+  }
+  
+  .permission-note {
+    font-size: 0.875rem;
+    color: var(--navbar-text);
+    opacity: 0.7;
+    margin: 0.25rem 0 !important;
+  }
+  
+  .permission-modal-footer {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--navbar-border);
+    flex-shrink: 0;
+  }
+  
+  .permission-btn {
+    flex: 1;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  
+  .permission-btn-cancel {
+    background: var(--navbar-hover);
+    color: var(--navbar-text);
+  }
+  
+  .permission-btn-cancel:hover {
+    background: var(--navbar-border);
+  }
+  
+  .permission-btn-confirm {
+    background: linear-gradient(220.55deg, #D7003A 0%, #19087E 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(74, 108, 247, 0.3);
+  }
+  
+  .permission-btn-confirm:hover {
+    box-shadow: 0 6px 20px rgba(74, 108, 247, 0.4);
+    transform: translateY(-2px);
+  }
+  
+  /* 移动端权限提示框适配 */
+  @media (max-width: 768px) {
+    .location-permission-modal {
+      width: calc(100% - 30px);
+      max-width: 360px;
+    }
+    
+    .permission-modal-header {
+      padding: 1.25rem 1.25rem 0.75rem;
+    }
+    
+    .permission-modal-header svg {
+      width: 40px;
+      height: 40px;
+    }
+    
+    .permission-modal-header h3 {
+      font-size: 1.1rem;
+    }
+    
+    .permission-modal-body {
+      padding: 0 1.25rem 1rem;
+    }
+    
+    .permission-modal-body p {
+      font-size: 0.875rem;
+    }
+    
+    .permission-modal-footer {
+      padding: 0.75rem 1.25rem;
+      flex-direction: column;
+    }
+    
+    .permission-btn {
+      padding: 0.625rem 1rem;
+      font-size: 0.875rem;
+    }
   }
   
   body.dark-mode {
@@ -441,10 +633,6 @@
     font-weight: 500;
     border-radius: 8px;
     margin: 0;
-    background: linear-gradient(220.55deg, #D7003A 0%, #19087E 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
   }
   
   .navbar-link {
@@ -481,15 +669,14 @@
     border-color: #90caf9;
   }
   
+  /* 导航项悬停效果 */
   .navbar-item:hover {
-    background: linear-gradient(220.55deg, #D7003A 0%, #19087E 100%);
-    -webkit-background-clip: padding-box;
-    background-clip: padding-box;
     box-shadow: 0 4px 12px rgba(0, 201, 255, 0.2);
   }
 
-  /* 确保导航项悬停时文字保持渐变颜色 */
-  .navbar-item:hover {
+  /* 导航项文字渐变效果 */
+  .navbar-link,
+  .navbar-item:not(.has-dropdown) {
     background: linear-gradient(220.55deg, #D7003A 0%, #19087E 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -498,14 +685,12 @@
 
   /* 黑夜模式导航项悬停效果 */
   body.dark-mode .navbar-item:hover {
-    background: linear-gradient(220.55deg, #D7003A 0%, #19087E 100%);
-    -webkit-background-clip: padding-box;
-    background-clip: padding-box;
     box-shadow: 0 4px 12px rgba(0, 201, 255, 0.2);
   }
 
-  /* 确保黑夜模式导航项悬停时文字保持渐变颜色 */
-  body.dark-mode .navbar-item:hover {
+  /* 黑夜模式导航项文字渐变效果 */
+  body.dark-mode .navbar-link,
+  body.dark-mode .navbar-item:not(.has-dropdown) {
     background: linear-gradient(220.55deg, #D7003A 0%, #19087E 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -686,6 +871,31 @@
     justify-content: space-between;
     padding: 1.5rem;
     border-bottom: 1px solid var(--navbar-border);
+  }
+  
+  /* 移动端天气组件样式 */
+  .navbar-mobile-weather {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--navbar-border);
+    background: var(--navbar-hover);
+  }
+  
+  .navbar-mobile-weather .weather-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .navbar-mobile-weather .weather-temp {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navbar-text);
+  }
+  
+  .navbar-mobile-weather .weather-desc {
+    font-size: 0.9rem;
+    color: var(--navbar-text);
+    opacity: 0.8;
   }
   
   .navbar-mobile-logo {
@@ -970,9 +1180,14 @@
       font-size: 0.95rem;
     }
     
-    /* 确保导航栏在小屏幕上不换行 */
+    /* 桌面端天气在移动端隐藏，改用移动端天气组件 */
     .navbar-weather {
       display: none;
+    }
+    
+    /* 显示移动端天气组件 */
+    .navbar-mobile-weather {
+      display: block !important;
     }
   }
   
@@ -1329,11 +1544,82 @@
   
   // 天气功能
   function initWeather() {
-    // 加载高德地图API
-    const script = document.createElement('script');
-    script.src = 'https://webapi.amap.com/maps?v=2.0&key=046932d87a2cd3cad5dd39a7119bdacd';
-    script.onload = function() {
-      // 初始化高德地图定位
+    // 检查是否已经获取过位置权限
+    const locationPermission = localStorage.getItem('locationPermission');
+    
+    // 显示位置权限提示
+    function showLocationPermissionRequest() {
+      const permissionModal = document.createElement('div');
+      permissionModal.className = 'location-permission-modal';
+      permissionModal.innerHTML = `
+        <div class="permission-modal-content">
+          <div class="permission-modal-header">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <h3>获取位置权限</h3>
+          </div>
+          <div class="permission-modal-body">
+            <p>为了向您提供准确的天气信息，我们需要获取您的位置权限。</p>
+            <p class="permission-note">• 位置信息仅用于查询当地天气</p>
+            <p class="permission-note">• 不会存储或分享您的位置信息</p>
+            <p class="permission-note">• 您也可以稍后在浏览器设置中修改</p>
+          </div>
+          <div class="permission-modal-footer">
+            <button class="permission-btn permission-btn-cancel">暂不授权</button>
+            <button class="permission-btn permission-btn-confirm">同意授权</button>
+          </div>
+        </div>
+      `;
+      
+      const overlay = document.createElement('div');
+      overlay.className = 'permission-modal-overlay';
+      
+      document.body.appendChild(overlay);
+      document.body.appendChild(permissionModal);
+      
+      // 显示动画
+      setTimeout(() => {
+        permissionModal.classList.add('show');
+        overlay.classList.add('show');
+      }, 10);
+      
+      // 取消按钮
+      const cancelBtn = permissionModal.querySelector('.permission-btn-cancel');
+      cancelBtn.addEventListener('click', function() {
+        closeModal();
+        localStorage.setItem('locationPermission', 'denied');
+        getWeather('重庆', '');
+      });
+      
+      // 确认按钮
+      const confirmBtn = permissionModal.querySelector('.permission-btn-confirm');
+      confirmBtn.addEventListener('click', function() {
+        closeModal();
+        localStorage.setItem('locationPermission', 'granted');
+        requestLocationPermission();
+      });
+      
+      // 点击遮罩关闭
+      overlay.addEventListener('click', function() {
+        closeModal();
+        localStorage.setItem('locationPermission', 'denied');
+        getWeather('重庆', '');
+      });
+      
+      function closeModal() {
+        permissionModal.classList.remove('show');
+        overlay.classList.remove('show');
+        setTimeout(() => {
+          permissionModal.remove();
+          overlay.remove();
+        }, 300);
+      }
+    }
+    
+    // 请求位置权限
+    function requestLocationPermission() {
       AMap.plugin('AMap.Geolocation', function() {
         const geolocation = new AMap.Geolocation({
           enableHighAccuracy: true,
@@ -1355,11 +1641,30 @@
           }
         });
       });
+    }
+    
+    // 加载高德地图 API
+    const script = document.createElement('script');
+    script.src = 'https://webapi.amap.com/maps?v=2.0&key=046932d87a2cd3cad5dd39a7119bdacd';
+    script.onload = function() {
+      // 只在从未授权过时显示权限提示
+      if (!locationPermission) {
+        // 首次访问，显示权限提示
+        showLocationPermissionRequest();
+        // 同时先获取默认城市天气，确保显示
+        getWeather('重庆', '');
+      } else if (locationPermission === 'granted') {
+        // 已经授权过，直接请求位置
+        requestLocationPermission();
+      } else {
+        // 用户之前拒绝过，使用默认城市
+        getWeather('重庆', '');
+      }
     };
     
-    // 处理高德地图API加载失败的情况
+    // 处理高德地图 API 加载失败的情况
     script.onerror = function() {
-      console.error('高德地图API加载失败，使用默认城市重庆');
+      console.error('高德地图 API 加载失败，使用默认城市重庆');
       getWeather('重庆', '');
     };
     
@@ -1368,31 +1673,47 @@
   
   // 获取天气信息
   function getWeather(city, district) {
+    console.log('开始获取天气，城市:', city);
     const apiKey = 'SyfG0_9kDt-2-ve-L';
     const url = `https://api.seniverse.com/v3/weather/now.json?key=${apiKey}&location=${encodeURIComponent(city)}&language=zh-Hans&unit=c`;
     
     fetch(url)
-      .then(response => response.json())
+      .then(response => {
+        console.log('天气 API 响应状态:', response.status);
+        return response.json();
+      })
       .then(data => {
+        console.log('天气 API 返回数据:', data);
         if (data.results && data.results.length > 0) {
           const weather = data.results[0].now || {};
-          const weatherTemp = document.querySelector('.weather-temp');
-          const weatherDesc = document.querySelector('.weather-desc');
+          console.log('解析天气数据:', weather);
+          // 更新所有天气组件（桌面端和移动端）
+          const weatherTemps = document.querySelectorAll('.weather-temp');
+          const weatherDescs = document.querySelectorAll('.weather-desc');
+          console.log('找到天气组件数量:', weatherTemps.length, weatherDescs.length);
           
-          if (weatherTemp && weatherDesc) {
-            weatherTemp.textContent = `${weather.temperature || '--'}°C`;
-            weatherDesc.textContent = weather.text || '未知';
-          }
+          weatherTemps.forEach(function(temp) {
+            temp.textContent = `${weather.temperature || '--'}°C`;
+          });
+          
+          weatherDescs.forEach(function(desc) {
+            desc.textContent = weather.text || '未知';
+          });
         }
       })
       .catch(error => {
         console.error('获取天气信息失败:', error);
         // 显示默认值
-        const weatherTemp = document.querySelector('.weather-temp');
-        const weatherDesc = document.querySelector('.weather-desc');
+        const weatherTemps = document.querySelectorAll('.weather-temp');
+        const weatherDescs = document.querySelectorAll('.weather-desc');
         
-        if (weatherTemp) weatherTemp.textContent = '--°C';
-        if (weatherDesc) weatherDesc.textContent = '获取失败';
+        weatherTemps.forEach(function(temp) {
+          temp.textContent = '--°C';
+        });
+        
+        weatherDescs.forEach(function(desc) {
+          desc.textContent = '获取失败';
+        });
       });
   }
   
@@ -1483,28 +1804,28 @@
           <ul class="widget-list">
             
               <li class="widget-item recent-post-item">
-                <a href="/posts/55492/" class="widget-link">
+                <a href="/posts/19335/" class="widget-link">
                   <div class="recent-post-content">
-                    <h4 class="recent-post-title">假如你和我一样（1）</h4>
-                    <span class="recent-post-date">2025-06-23</span>
+                    <h4 class="recent-post-title">累</h4>
+                    <span class="recent-post-date">2024-10-04</span>
                   </div>
                 </a>
               </li>
             
               <li class="widget-item recent-post-item">
-                <a href="/posts/44866/" class="widget-link">
+                <a href="/posts/1088/" class="widget-link">
                   <div class="recent-post-content">
-                    <h4 class="recent-post-title">石河伦吾和他的朋友们游后感</h4>
-                    <span class="recent-post-date">2025-07-08</span>
+                    <h4 class="recent-post-title">写博客居然有一年了？博客一周年！（补更）</h4>
+                    <span class="recent-post-date">2024-07-17</span>
                   </div>
                 </a>
               </li>
             
               <li class="widget-item recent-post-item">
-                <a href="/posts/39863/" class="widget-link">
+                <a href="/posts/8056/" class="widget-link">
                   <div class="recent-post-content">
-                    <h4 class="recent-post-title">哪吒2影后感</h4>
-                    <span class="recent-post-date">2025-02-15</span>
+                    <h4 class="recent-post-title">忍让的忍让最终会变成什么</h4>
+                    <span class="recent-post-date">2025-03-29</span>
                   </div>
                 </a>
               </li>
@@ -1534,9 +1855,9 @@
             
               <a href="/tags/%E9%83%A8%E7%BD%B2/" class="tag-link">部署</a>
             
-              <a href="/tags/steam/" class="tag-link">steam</a>
+              <a href="/tags/vue/" class="tag-link">vue</a>
             
-              <a href="/tags/%E6%B8%B8%E6%88%8F/" class="tag-link">游戏</a>
+              <a href="/tags/%E7%AC%94%E8%AE%B0/" class="tag-link">笔记</a>
             
           </div>
         </div>
@@ -1661,24 +1982,6 @@
           </a>
         
           
-          <a href="/tags/steam/" class="tag-cloud-item" style="font-size: 20px;">
-            <span class="tag-name">steam</span>
-            <span class="tag-count">1</span>
-          </a>
-        
-          
-          <a href="/tags/%E6%B8%B8%E6%88%8F/" class="tag-cloud-item" style="font-size: 20px;">
-            <span class="tag-name">游戏</span>
-            <span class="tag-count">4</span>
-          </a>
-        
-          
-          <a href="/tags/%E8%B4%AD%E4%B9%B0/" class="tag-cloud-item" style="font-size: 20px;">
-            <span class="tag-name">购买</span>
-            <span class="tag-count">1</span>
-          </a>
-        
-          
           <a href="/tags/vue/" class="tag-cloud-item" style="font-size: 20px;">
             <span class="tag-name">vue</span>
             <span class="tag-count">1</span>
@@ -1687,12 +1990,6 @@
           
           <a href="/tags/%E7%AC%94%E8%AE%B0/" class="tag-cloud-item" style="font-size: 20px;">
             <span class="tag-name">笔记</span>
-            <span class="tag-count">1</span>
-          </a>
-        
-          
-          <a href="/tags/Waline/" class="tag-cloud-item" style="font-size: 20px;">
-            <span class="tag-name">Waline</span>
             <span class="tag-count">1</span>
           </a>
         
@@ -1715,6 +2012,12 @@
           </a>
         
           
+          <a href="/tags/Waline/" class="tag-cloud-item" style="font-size: 20px;">
+            <span class="tag-name">Waline</span>
+            <span class="tag-count">1</span>
+          </a>
+        
+          
           <a href="/tags/%E5%B0%8F%E8%AE%B0%EF%BC%8C%E8%AF%84%E4%BB%B7/" class="tag-cloud-item" style="font-size: 20px;">
             <span class="tag-name">小记，评价</span>
             <span class="tag-count">1</span>
@@ -1724,6 +2027,12 @@
           <a href="/tags/%E5%B0%8F%E8%AE%B0/" class="tag-cloud-item" style="font-size: 26px;">
             <span class="tag-name">小记</span>
             <span class="tag-count">22</span>
+          </a>
+        
+          
+          <a href="/tags/%E9%AD%94%E6%94%B9/" class="tag-cloud-item" style="font-size: 20px;">
+            <span class="tag-name">魔改</span>
+            <span class="tag-count">1</span>
           </a>
         
           
@@ -1763,12 +2072,6 @@
           </a>
         
           
-          <a href="/tags/%E9%AD%94%E6%94%B9/" class="tag-cloud-item" style="font-size: 20px;">
-            <span class="tag-name">魔改</span>
-            <span class="tag-count">1</span>
-          </a>
-        
-          
           <a href="/tags/%E5%BF%83%E7%90%86%E7%8A%B6%E6%80%81/" class="tag-cloud-item" style="font-size: 20px;">
             <span class="tag-name">心理状态</span>
             <span class="tag-count">1</span>
@@ -1778,6 +2081,12 @@
           <a href="/tags/%E6%80%80%E5%BF%B5/" class="tag-cloud-item" style="font-size: 20px;">
             <span class="tag-name">怀念</span>
             <span class="tag-count">2</span>
+          </a>
+        
+          
+          <a href="/tags/%E4%B8%AD%E8%80%83/" class="tag-cloud-item" style="font-size: 20px;">
+            <span class="tag-name">中考</span>
+            <span class="tag-count">1</span>
           </a>
         
           
@@ -1799,15 +2108,15 @@
           </a>
         
           
-          <a href="/tags/%E4%B8%AD%E8%80%83/" class="tag-cloud-item" style="font-size: 20px;">
-            <span class="tag-name">中考</span>
+          <a href="/tags/%E6%A2%A6%EF%BC%8C%E6%9D%82%E8%AE%B0/" class="tag-cloud-item" style="font-size: 20px;">
+            <span class="tag-name">梦，杂记</span>
             <span class="tag-count">1</span>
           </a>
         
           
-          <a href="/tags/%E6%A2%A6%EF%BC%8C%E6%9D%82%E8%AE%B0/" class="tag-cloud-item" style="font-size: 20px;">
-            <span class="tag-name">梦，杂记</span>
-            <span class="tag-count">1</span>
+          <a href="/tags/%E6%B8%B8%E6%88%8F/" class="tag-cloud-item" style="font-size: 20px;">
+            <span class="tag-name">游戏</span>
+            <span class="tag-count">4</span>
           </a>
         
           
@@ -1867,6 +2176,18 @@
           
           <a href="/tags/%E5%8A%A8%E6%BC%AB/" class="tag-cloud-item" style="font-size: 20px;">
             <span class="tag-name">动漫</span>
+            <span class="tag-count">1</span>
+          </a>
+        
+          
+          <a href="/tags/steam/" class="tag-cloud-item" style="font-size: 20px;">
+            <span class="tag-name">steam</span>
+            <span class="tag-count">1</span>
+          </a>
+        
+          
+          <a href="/tags/%E8%B4%AD%E4%B9%B0/" class="tag-cloud-item" style="font-size: 20px;">
+            <span class="tag-name">购买</span>
             <span class="tag-count">1</span>
           </a>
         
@@ -1952,9 +2273,9 @@
             <!-- 最新文章 -->
             <div class="tag-list-posts">
               
-                <a href="/posts/54236/" class="tag-list-post">C语言学习之路（1）</a>
-              
                 <a href="/posts/undefined/" class="tag-list-post">语言学习之路（2）</a>
+              
+                <a href="/posts/54236/" class="tag-list-post">C语言学习之路（1）</a>
               
                 <a href="/posts/27613/" class="tag-list-post">C语言学习之路（3）</a>
               
@@ -1990,9 +2311,9 @@
               
                 <a href="/posts/23475/" class="tag-list-post">HEXO部署教程</a>
               
-                <a href="/posts/60172/" class="tag-list-post">Waline部署教程</a>
-              
                 <a href="/posts/45290/" class="tag-list-post">md书写格式</a>
+              
+                <a href="/posts/60172/" class="tag-list-post">Waline部署教程</a>
               
             </div>
           </div>
@@ -2007,52 +2328,6 @@
             <div class="tag-list-posts">
               
                 <a href="/posts/23475/" class="tag-list-post">HEXO部署教程</a>
-              
-            </div>
-          </div>
-        
-          <div class="tag-list-item">
-            <a href="/tags/steam/" class="tag-list-link">
-              <span class="tag-list-icon">🏷️</span>
-              <span class="tag-list-name">steam</span>
-              <span class="tag-list-count">1</span>
-            </a>
-            <!-- 最新文章 -->
-            <div class="tag-list-posts">
-              
-                <a href="/posts/22178/" class="tag-list-post">Steam大促之我入库的游戏</a>
-              
-            </div>
-          </div>
-        
-          <div class="tag-list-item">
-            <a href="/tags/%E6%B8%B8%E6%88%8F/" class="tag-list-link">
-              <span class="tag-list-icon">🏷️</span>
-              <span class="tag-list-name">游戏</span>
-              <span class="tag-list-count">4</span>
-            </a>
-            <!-- 最新文章 -->
-            <div class="tag-list-posts">
-              
-                <a href="/posts/22178/" class="tag-list-post">Steam大促之我入库的游戏</a>
-              
-                <a href="/posts/44866/" class="tag-list-post">石河伦吾和他的朋友们游后感</a>
-              
-                <a href="/posts/61251/" class="tag-list-post">绝区零等级吐槽</a>
-              
-            </div>
-          </div>
-        
-          <div class="tag-list-item">
-            <a href="/tags/%E8%B4%AD%E4%B9%B0/" class="tag-list-link">
-              <span class="tag-list-icon">🏷️</span>
-              <span class="tag-list-name">购买</span>
-              <span class="tag-list-count">1</span>
-            </a>
-            <!-- 最新文章 -->
-            <div class="tag-list-posts">
-              
-                <a href="/posts/22178/" class="tag-list-post">Steam大促之我入库的游戏</a>
               
             </div>
           </div>
@@ -2081,20 +2356,6 @@
             <div class="tag-list-posts">
               
                 <a href="/posts/4366/" class="tag-list-post">Vue学习之路（1）</a>
-              
-            </div>
-          </div>
-        
-          <div class="tag-list-item">
-            <a href="/tags/Waline/" class="tag-list-link">
-              <span class="tag-list-icon">🏷️</span>
-              <span class="tag-list-name">Waline</span>
-              <span class="tag-list-count">1</span>
-            </a>
-            <!-- 最新文章 -->
-            <div class="tag-list-posts">
-              
-                <a href="/posts/60172/" class="tag-list-post">Waline部署教程</a>
               
             </div>
           </div>
@@ -2142,6 +2403,20 @@
           </div>
         
           <div class="tag-list-item">
+            <a href="/tags/Waline/" class="tag-list-link">
+              <span class="tag-list-icon">🏷️</span>
+              <span class="tag-list-name">Waline</span>
+              <span class="tag-list-count">1</span>
+            </a>
+            <!-- 最新文章 -->
+            <div class="tag-list-posts">
+              
+                <a href="/posts/60172/" class="tag-list-post">Waline部署教程</a>
+              
+            </div>
+          </div>
+        
+          <div class="tag-list-item">
             <a href="/tags/%E5%B0%8F%E8%AE%B0%EF%BC%8C%E8%AF%84%E4%BB%B7/" class="tag-list-link">
               <span class="tag-list-icon">🏷️</span>
               <span class="tag-list-name">小记，评价</span>
@@ -2166,9 +2441,23 @@
               
                 <a href="/posts/64155/" class="tag-list-post">七月小记</a>
               
+                <a href="/posts/23252/" class="tag-list-post">云，能化解我的烦恼</a>
+              
                 <a href="/posts/9417/" class="tag-list-post">人人自信，人人能行</a>
               
-                <a href="/posts/23252/" class="tag-list-post">云，能化解我的烦恼</a>
+            </div>
+          </div>
+        
+          <div class="tag-list-item">
+            <a href="/tags/%E9%AD%94%E6%94%B9/" class="tag-list-link">
+              <span class="tag-list-icon">🏷️</span>
+              <span class="tag-list-name">魔改</span>
+              <span class="tag-list-count">1</span>
+            </a>
+            <!-- 最新文章 -->
+            <div class="tag-list-posts">
+              
+                <a href="/posts/35829/" class="tag-list-post">博客友链快速申请教程</a>
               
             </div>
           </div>
@@ -2258,20 +2547,6 @@
           </div>
         
           <div class="tag-list-item">
-            <a href="/tags/%E9%AD%94%E6%94%B9/" class="tag-list-link">
-              <span class="tag-list-icon">🏷️</span>
-              <span class="tag-list-name">魔改</span>
-              <span class="tag-list-count">1</span>
-            </a>
-            <!-- 最新文章 -->
-            <div class="tag-list-posts">
-              
-                <a href="/posts/35829/" class="tag-list-post">博客友链快速申请教程</a>
-              
-            </div>
-          </div>
-        
-          <div class="tag-list-item">
             <a href="/tags/%E5%BF%83%E7%90%86%E7%8A%B6%E6%80%81/" class="tag-list-link">
               <span class="tag-list-icon">🏷️</span>
               <span class="tag-list-name">心理状态</span>
@@ -2297,6 +2572,20 @@
                 <a href="/posts/45674/" class="tag-list-post">我原本以为我不会再哭泣</a>
               
                 <a href="/posts/13666/" class="tag-list-post">那些我曾遇见却已经错过的人</a>
+              
+            </div>
+          </div>
+        
+          <div class="tag-list-item">
+            <a href="/tags/%E4%B8%AD%E8%80%83/" class="tag-list-link">
+              <span class="tag-list-icon">🏷️</span>
+              <span class="tag-list-name">中考</span>
+              <span class="tag-list-count">1</span>
+            </a>
+            <!-- 最新文章 -->
+            <div class="tag-list-posts">
+              
+                <a href="/posts/25708/" class="tag-list-post">文理星空下·我的中考三日谈</a>
               
             </div>
           </div>
@@ -2344,20 +2633,6 @@
           </div>
         
           <div class="tag-list-item">
-            <a href="/tags/%E4%B8%AD%E8%80%83/" class="tag-list-link">
-              <span class="tag-list-icon">🏷️</span>
-              <span class="tag-list-name">中考</span>
-              <span class="tag-list-count">1</span>
-            </a>
-            <!-- 最新文章 -->
-            <div class="tag-list-posts">
-              
-                <a href="/posts/25708/" class="tag-list-post">文理星空下·我的中考三日谈</a>
-              
-            </div>
-          </div>
-        
-          <div class="tag-list-item">
             <a href="/tags/%E6%A2%A6%EF%BC%8C%E6%9D%82%E8%AE%B0/" class="tag-list-link">
               <span class="tag-list-icon">🏷️</span>
               <span class="tag-list-name">梦，杂记</span>
@@ -2367,6 +2642,24 @@
             <div class="tag-list-posts">
               
                 <a href="/posts/5430/" class="tag-list-post">相思之梦</a>
+              
+            </div>
+          </div>
+        
+          <div class="tag-list-item">
+            <a href="/tags/%E6%B8%B8%E6%88%8F/" class="tag-list-link">
+              <span class="tag-list-icon">🏷️</span>
+              <span class="tag-list-name">游戏</span>
+              <span class="tag-list-count">4</span>
+            </a>
+            <!-- 最新文章 -->
+            <div class="tag-list-posts">
+              
+                <a href="/posts/44866/" class="tag-list-post">石河伦吾和他的朋友们游后感</a>
+              
+                <a href="/posts/4410/" class="tag-list-post">绝区零新剧情剧情体验+鸣潮？初？体验</a>
+              
+                <a href="/posts/61251/" class="tag-list-post">绝区零等级吐槽</a>
               
             </div>
           </div>
@@ -2396,9 +2689,9 @@
             <!-- 最新文章 -->
             <div class="tag-list-posts">
               
-                <a href="/posts/61251/" class="tag-list-post">绝区零等级吐槽</a>
-              
                 <a href="/posts/4410/" class="tag-list-post">绝区零新剧情剧情体验+鸣潮？初？体验</a>
+              
+                <a href="/posts/61251/" class="tag-list-post">绝区零等级吐槽</a>
               
             </div>
           </div>
@@ -2511,6 +2804,34 @@
             <div class="tag-list-posts">
               
                 <a href="/posts/10016/" class="tag-list-post">逝去的不止是快乐</a>
+              
+            </div>
+          </div>
+        
+          <div class="tag-list-item">
+            <a href="/tags/steam/" class="tag-list-link">
+              <span class="tag-list-icon">🏷️</span>
+              <span class="tag-list-name">steam</span>
+              <span class="tag-list-count">1</span>
+            </a>
+            <!-- 最新文章 -->
+            <div class="tag-list-posts">
+              
+                <a href="/posts/22178/" class="tag-list-post">Steam大促之我入库的游戏</a>
+              
+            </div>
+          </div>
+        
+          <div class="tag-list-item">
+            <a href="/tags/%E8%B4%AD%E4%B9%B0/" class="tag-list-link">
+              <span class="tag-list-icon">🏷️</span>
+              <span class="tag-list-name">购买</span>
+              <span class="tag-list-count">1</span>
+            </a>
+            <!-- 最新文章 -->
+            <div class="tag-list-posts">
+              
+                <a href="/posts/22178/" class="tag-list-post">Steam大促之我入库的游戏</a>
               
             </div>
           </div>
